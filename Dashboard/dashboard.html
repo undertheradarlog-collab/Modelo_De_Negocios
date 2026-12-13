@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Tracking — Analytics</title>
+    <style>
+        :root {
+            --bg: #0b1020;
+            --panel: #121a2d;
+            --panel2: #172238;
+            --line: #26334d;
+            --text: #eef3ff;
+            --muted: #91a0ba;
+            --accent: #7c9cff;
+            --cyan: #55d6c2;
+            --pink: #f28ab2
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(ellipse at 15% 0%, #1b2b50 0, transparent 38%), var(--bg);
+            color: var(--text);
+            font: 14px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif
+        }
+
+        .wrap {
+            max-width: 1440px;
+            margin: auto;
+            padding: 32px 24px 60px
+        }
+
+        .top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 28px
+        }
+
+        .eyebrow {
+            color: var(--cyan);
+            font-size: 11px;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            font-weight: 800
+        }
+
+        .title {
+            font-size: 30px;
+            letter-spacing: -.04em;
+            margin: 4px 0
+        }
+
+        .sub {
+            color: var(--muted);
+            margin: 0
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        button,
+        .filebtn {
+            border: 1px solid var(--line);
+            background: var(--panel2);
+            color: var(--text);
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 650;
+            cursor: pointer
+        }
+
+        .primary {
+            background: var(--accent);
+            color: #081126;
+            border-color: var(--accent)
+        }
+
+        button:hover,
+        .filebtn:hover {
+            filter: brightness(1.12)
+        }
+
+        input[type=file] {
+            display: none
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            font-size: 12px;
+            margin: 0 0 18px
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--cyan);
+            display: inline-block
+        }
+
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 16px
+        }
+
+        .card {
+            background: linear-gradient(145deg, #17233a, #111a2c);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 18px;
+            min-width: 0
+        }
+
+        .k-label {
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        .k-value {
+            font-size: 29px;
+            font-weight: 760;
+            letter-spacing: -.04em;
+            margin: 7px 0 0
+        }
+
+        .k-note {
+            color: #8b9bb6;
+            font-size: 11px;
+            margin-top: 5px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 14px;
+            margin-bottom: 14px
+        }
+
+        .grid.equal {
+            grid-template-columns: 1fr 1fr
+        }
+
+        .card h2 {
+            font-size: 14px;
+            margin: 0 0 4px
+        }
+
+        .hint {
+            color: var(--muted);
+            font-size: 11px;
+            margin: 0 0 16px
+        }
+
+        .chart {
+            height: 210px;
+            position: relative
+        }
+
+        .chart canvas {
+            width: 100%;
+            height: 100%
+        }
+
+        .legend {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 10px
+        }
+
+        .legend span:before {
+            content: "";
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 3px;
+            background: var(--c);
+            margin-right: 6px
+        }
+
+        .table-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px
+        }
+
+        .search {
+            background: #0c1425;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            color: var(--text);
+            padding: 9px 12px;
+            min-width: 220px;
+            outline: none
+        }
+
+        .table-wrap {
+            overflow: auto
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap;
+            font-size: 12px
+        }
+
+        th {
+            text-align: left;
+            color: var(--muted);
+            font-weight: 650;
+            padding: 11px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        td {
+            padding: 13px 11px;
+            border-bottom: 1px solid #202d44
+        }
+
+        tbody tr:hover {
+            background: #19263d
+        }
+
+        .pill {
+            padding: 4px 8px;
+            border-radius: 20px;
+            background: #243452;
+            color: #bcd0ff;
+            font-size: 11px
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .empty {
+            text-align: center;
+            color: var(--muted);
+            padding: 26px
+        }
+
+        .details {
+            display: none;
+            margin-top: 12px;
+            padding: 16px;
+            background: #0d1729;
+            border: 1px solid var(--line);
+            border-radius: 12px
+        }
+
+        .details.open {
+            display: block
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px
+        }
+
+        .detail-item small {
+            display: block;
+            color: var(--muted);
+            margin-bottom: 4px
+        }
+
+        .detail-item strong {
+            overflow-wrap: anywhere
+        }
+
+        .clicks {
+            margin-top: 14px
+        }
+
+        .click-row {
+            padding: 9px 0;
+            border-top: 1px solid var(--line);
+            color: #c6d3e8
+        }
+
+        footer {
+            color: #71819d;
+            font-size: 11px;
+            margin-top: 20px
+        }
+
+        @media(max-width:850px) {
+            .kpis {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .grid,
+            .grid.equal {
+                grid-template-columns: 1fr
+            }
+
+            .top {
+                align-items: flex-start;
+                flex-direction: column
+            }
+        }
+
+        @media(max-width:500px) {
+            .wrap {
+                padding: 22px 14px
+            }
+
+            .k-value {
+                font-size: 24px
+            }
+
+            .detail-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .search {
+                min-width: 0;
+                width: 100%
+            }
+
+            .table-head {
+                align-items: stretch;
+                flex-direction: column
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="wrap">
+        <header class="top">
+            <div>
+                <div class="eyebrow">Painel de comportamento</div>
+                <h1 class="title">Tracking <span style="color:var(--accent)">/</span> Analytics</h1>
+                <p class="sub">Acompanhe sessões, engajamento e interações em um só lugar.</p>
+            </div>
+            <div class="actions"><label class="filebtn" for="csvFile">↑ Importar CSV</label><input id="csvFile"
+                    type="file" accept=".csv,text/csv"><button id="resetBtn">Restaurar exemplo</button></div>
+        </header>
+        <p class="status"><i class="dot"></i><span id="sourceText">Dados de exemplo carregados</span><span>•</span><span
+                id="updatedText"></span></p>
+        <section class="kpis">
+            <div class="card">
+                <div class="k-label">Sessões registradas</div>
+                <div class="k-value" id="sessions">—</div>
+                <div class="k-note">Linhas no arquivo</div>
+            </div>
+            <div class="card">
+                <div class="k-label">Visitantes únicos</div>
+                <div class="k-value" id="visitors">—</div>
+                <div class="k-note">Por Visitor ID</div>
+            </div>
+            <div class="card">
+                <div class="k-label">Duração média</div>
+                <div class="k-value" id="duration">—</div>
+                <div class="k-note">Tempo total por sessão</div>
+            </div>
+            <div class="card">
+                <div class="k-label">Total de cliques</div>
+                <div class="k-value" id="clicks">—</div>
+                <div class="k-note">Interações registradas</div>
+            </div>
+        </section>
+        <section class="grid">
+            <div class="card">
+                <h2>Dispositivos</h2>
+                <p class="hint">Distribuição das sessões por dispositivo</p>
+                <div class="chart"><canvas id="deviceChart"></canvas></div>
+                <div class="legend" id="deviceLegend"></div>
+            </div>
+            <div class="card">
+                <h2>Navegadores</h2>
+                <p class="hint">Participação por navegador</p>
+                <div class="chart"><canvas id="browserChart"></canvas></div>
+                <div class="legend" id="browserLegend"></div>
+            </div>
+        </section>
+        <section class="grid equal">
+            <div class="card">
+                <h2>Profundidade de rolagem</h2>
+                <p class="hint">Média percentual de scroll registrado</p>
+                <div class="chart"><canvas id="scrollChart"></canvas></div>
+            </div>
+            <div class="card">
+                <h2>Engajamento</h2>
+                <p class="hint">Tempo ativo e duração total acumulados</p>
+                <div class="chart"><canvas id="engagementChart"></canvas></div>
+            </div>
+        </section>
+        <section class="card">
+            <div class="table-head">
+                <div>
+                    <h2>Sessões</h2>
+                    <p class="hint" style="margin:4px 0 0">Selecione uma linha para ver os detalhes e os cliques.</p>
+                </div><input id="search" class="search" placeholder="Buscar sessão, visitante, navegador...">
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Recebimento</th>
+                            <th>Visitante</th>
+                            <th>Dispositivo</th>
+                            <th>Navegador</th>
+                            <th>Duração</th>
+                            <th>Tempo ativo</th>
+                            <th>Scroll</th>
+                            <th>Cliques</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody"></tbody>
+                </table>
+            </div>
+            <div id="details" class="details"></div>
+        </section>
+        <footer>Dashboard local • Os dados são processados no seu navegador e não são enviados para nenhum servidor.
+        </footer>
+    </main>
+    <script>
+        const SAMPLE = "Data de recebimento,Visitor ID,Session ID,Início,Duração total,Tempo ativo,Profundidade de rolagem,Total de cliques,Cliques (JSON),Tempo até primeira interação,Tempo assistido do vídeo,Dispositivo,Navegador\n13/12/2026 01:54:43,e5379bc4-fe22-4178-8075-a67bfc282a76,f3fd275c-b102-4fab-a429-8facb829eb11,2026-12-13T04:54:38.957Z,00:02,00:02,41%,2,\"[{\"\"elemento\"\":{\"\"tag\"\":\"\"section\"\",\"\"id\"\":\"\"inicio\"\",\"\"classes\"\":[\"\"hero\"\"],\"\"label\"\":null},\"\"momento\"\":\"\"00:01\"\"},{\"\"elemento\"\":{\"\"tag\"\":\"\"section\"\",\"\"id\"\":\"\"inicio\"\",\"\"classes\"\":[\"\"hero\"\"],\"\"label\"\":null},\"\"momento\"\":\"\"00:01\"\"}]\",00:01,00:00,Desktop,Chrome";
+        let rows = [], headers = [];
+        function parseCSV(text) { let out = [], row = [], field = "", q = false; for (let i = 0; i < text.length; i++) { let c = text[i]; if (q) { if (c === '"' && text[i + 1] === '"') { field += '"'; i++ } else if (c === '"') q = false; else field += c } else { if (c === '"') q = true; else if (c === ',') { row.push(field); field = "" } else if (c === '\n') { row.push(field.replace(/\r$/, "")); out.push(row); row = []; field = "" } else field += c } } if (field.length || row.length) { row.push(field.replace(/\r$/, "")); out.push(row) } return out.filter(r => r.some(x => x.trim() !== "")) }
+        function load(text, label) { let parsed = parseCSV(text); headers = parsed.shift() || []; rows = parsed.map(a => Object.fromEntries(headers.map((h, i) => [h, (a[i] || "").trim()]))); document.getElementById("sourceText").textContent = label; document.getElementById("updatedText").textContent = "Atualizado em " + new Date().toLocaleString("pt-BR"); render() }
+        function val(r, k) { return r[k] || "" } function seconds(s) { if (!s) return 0; let p = s.split(":").map(Number); return p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p.length === 2 ? p[0] * 60 + p[1] : Number(s) || 0 }
+        function fmt(s) { s = Math.round(s); return s >= 60 ? Math.floor(s / 60) + "m " + String(s % 60).padStart(2, "0") + "s" : s + "s" }
+        function unique(k) { return new Set(rows.map(r => val(r, k)).filter(Boolean)).size }
+        function avg(k, fn = x => x) { let a = rows.map(r => fn(val(r, k))).filter(Number.isFinite); return a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0 }
+        function countMap(k) { let m = {}; rows.forEach(r => { let x = val(r, k) || "Não informado"; m[x] = (m[x] || 0) + 1 }); return m }
+        const colors = ["#7c9cff", "#55d6c2", "#f28ab2", "#f5c56b", "#a78bfa", "#7dd3fc"];
+        function setupCanvas(id) { let c = document.getElementById(id), d = window.devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight; c.width = w * d; c.height = h * d; let x = c.getContext("2d"); x.scale(d, d); return { x, w, h } }
+        function donut(id, map, legendId) { let { x, w, h } = setupCanvas(id), items = Object.entries(map), total = items.reduce((s, a) => s + a[1], 0), cx = w / 2, cy = h / 2, r = Math.min(w, h) * .34, ri = r * .63, a = -Math.PI / 2; x.lineWidth = r - ri; x.lineCap = "butt"; items.forEach(([name, n], i) => { let b = a + total ? n / total * Math.PI * 2 : 0; x.beginPath(); x.strokeStyle = colors[i % colors.length]; x.arc(cx, cy, (r + ri) / 2, a, a + b); x.stroke(); a += b }); x.textAlign = "center"; x.fillStyle = "#eef3ff"; x.font = "700 25px system-ui"; x.fillText(total, cx, cy + 5); x.fillStyle = "#91a0ba"; x.font = "11px system-ui"; x.fillText("sessões", cx, cy + 22); document.getElementById(legendId).innerHTML = items.map(([n, v], i) => `<span style="--c:${colors[i % colors.length]}">${esc(n)} · ${v}</span>`).join("") || "Sem dados" }
+        function bars(id, items, suffix = "") { let { x, w, h } = setupCanvas(id), max = Math.max(100, ...items.map(a => a[1])), left = 36, bottom = 28, top = 8, plot = h - top - bottom; x.font = "10px system-ui"; items.forEach((a, i) => { let yy = top + i * (plot / items.length), bw = (w - left - 15) * a[1] / max; x.fillStyle = "#26334d"; x.fillRect(left, yy + 4, w - left - 15, 13); x.fillStyle = colors[i % colors.length]; x.fillRect(left, yy + 4, bw, 13); x.fillStyle = "#aebbd0"; x.textAlign = "right"; x.fillText(a[0], left - 7, yy + 15); x.textAlign = "left"; x.fillStyle = "#eef3ff"; x.fillText(a[1] + suffix, left + bw + 5, yy + 15) }) }
+        function render() {
+            let total = rows.reduce((s, r) => s + Number(val(r, "Total de cliques") || 0), 0); document.getElementById("sessions").textContent = rows.length; document.getElementById("visitors").textContent = unique("Visitor ID"); document.getElementById("duration").textContent = fmt(avg("Duração total", seconds)); document.getElementById("clicks").textContent = total;
+            donut("deviceChart", countMap("Dispositivo"), "deviceLegend"); donut("browserChart", countMap("Navegador"), "browserLegend");
+            let scroll = avg("Profundidade de rolagem", s => parseFloat(s) || 0); bars("scrollChart", [["Média", scroll]], "%"); let active = rows.reduce((s, r) => s + seconds(val(r, "Tempo ativo")), 0), dur = rows.reduce((s, r) => s + seconds(val(r, "Duração total")), 0); bars("engagementChart", [["Ativo", active], ["Total", dur]], "s");
+            renderTable()
+        }
+        function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])) }
+        function renderTable() { let q = document.getElementById("search").value.toLowerCase(), list = rows.map((r, i) => ({ ...r, _i: i })).filter(r => Object.values(r).some(v => String(v).toLowerCase().includes(q))); document.getElementById("tbody").innerHTML = list.map(r => `<tr><td>${esc(val(r, "Data de recebimento"))}</td><td title="${esc(val(r, "Visitor ID"))}">${esc(val(r, "Visitor ID").slice(0, 8) || "—")}…</td><td><span class="pill">${esc(val(r, "Dispositivo") || "—")}</span></td><td>${esc(val(r, "Navegador") || "—")}</td><td>${esc(val(r, "Duração total") || "—")}</td><td>${esc(val(r, "Tempo ativo") || "—")}</td><td>${esc(val(r, "Profundidade de rolagem") || "—")}</td><td>${esc(val(r, "Total de cliques") || "0")}</td><td><button onclick="showDetails(${r._i})">Detalhes ↗</button></td></tr>`).join("") || '<tr><td colspan="9" class="empty">Nenhuma sessão encontrada.</td></tr>' }
+        function showDetails(i) { let r = rows[i], d = document.getElementById("details"); let fields = ["Session ID", "Visitor ID", "Início", "Tempo até primeira interação", "Tempo assistido do vídeo"]; let clicks = []; try { clicks = JSON.parse(val(r, "Cliques (JSON)") || "[]") } catch (e) { } d.innerHTML = `<div class="detail-grid">${fields.map(k => `<div class="detail-item"><small>${esc(k)}</small><strong>${esc(val(r, k) || "—")}</strong></div>`).join("")}</div><div class="clicks"><strong>Cliques registrados (${clicks.length})</strong>${clicks.map(c => `<div class="click-row"><b>${esc(c.elemento?.tag || "elemento")}</b> ${esc(c.elemento?.id ? "#" + c.elemento.id : "")} <span class="muted">· ${esc(c.momento || "sem horário")}</span><div class="muted">${esc((c.elemento?.classes || []).join(" "))}</div></div>`).join("") || '<p class="muted">Nenhum detalhe de clique disponível.</p>'}</div>`; d.classList.add("open"); d.scrollIntoView({ behavior: "smooth", block: "nearest" }) }
+        document.getElementById("csvFile").addEventListener("change", e => { let f = e.target.files[0]; if (!f) return; let reader = new FileReader(); reader.onload = () => load(reader.result, "Arquivo carregado: " + f.name); reader.readAsText(f, "UTF-8") });
+        document.getElementById("resetBtn").onclick = () => load(SAMPLE, "Dados de exemplo carregados"); document.getElementById("search").addEventListener("input", renderTable); window.addEventListener("resize", () => { clearTimeout(window._rt); window._rt = setTimeout(render, 120) });
+        load(SAMPLE, "Dados do CSV enviado carregados");
+    </script>
+</body>
+
+</html>

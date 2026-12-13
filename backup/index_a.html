@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11100f">
+    <title>Desenhando Um Modelo de Negócios — Área de Estudos</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+
+        :root {
+            color-scheme: dark;
+            --bg: #11100f;
+            --panel: #191715;
+            --line: rgba(225, 205, 173, .13);
+            --text: #f2eee7;
+            --muted: #aaa198;
+            --gold: #c9a779;
+            --gold-light: #e3c69c;
+            --serif: "Playfair Display", Georgia, serif;
+            --sans: "DM Sans", Arial, sans-serif
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden
+        }
+
+        body {
+            background: radial-gradient(ellipse at 80% -10%, rgba(150, 102, 65, .12), transparent 36rem), var(--bg);
+            color: var(--text);
+            font-family: var(--sans);
+            -webkit-font-smoothing: antialiased
+        }
+
+        button,
+        a {
+            font: inherit;
+            color: inherit
+        }
+
+        a {
+            text-decoration: none
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        .app {
+            height: 100dvh;
+            min-height: 0;
+            display: grid;
+            grid-template-rows: 64px minmax(0, 1fr) 66px
+        }
+
+        .topbar {
+            border-bottom: 1px solid var(--line);
+            background: rgba(17, 16, 15, .94);
+            z-index: 5
+        }
+
+        .topbar-inner {
+            height: 100%;
+            max-width: 1180px;
+            margin: auto;
+            padding: 0 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0
+        }
+
+        .brand-mark {
+            width: 31px;
+            height: 31px;
+            border: 1px solid rgba(201, 167, 121, .65);
+            display: grid;
+            place-items: center;
+            color: var(--gold-light);
+            font: 17px var(--serif);
+            flex: 0 0 auto
+        }
+
+        .brand-name {
+            font-size: 10px;
+            letter-spacing: .17em;
+            text-transform: uppercase;
+            color: #e5d9c9
+        }
+
+        .brand-sub {
+            font-size: 9px;
+            color: #8f867c;
+            margin-top: 3px;
+            letter-spacing: .08em
+        }
+
+        .header-links {
+            display: none;
+            gap: 22px
+        }
+
+        .header-links button {
+            border: 0;
+            background: none;
+            color: var(--muted);
+            font-size: 11px;
+            padding: 8px 0
+        }
+
+        .header-links button.active,
+        .header-links button:hover {
+            color: var(--gold-light)
+        }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border: 1px solid rgba(201, 167, 121, .5);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: var(--gold-light);
+            font-size: 10px;
+            flex: 0 0 auto
+        }
+
+        main {
+            min-height: 0;
+            position: relative;
+            overflow: hidden
+        }
+
+        .view {
+            position: absolute;
+            inset: 0;
+            display: none;
+            overflow: hidden;
+            animation: enter .28s ease both
+        }
+
+        .view.active {
+            display: block
+        }
+
+        @keyframes enter {
+            from {
+                opacity: 0;
+                transform: translateY(7px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .page {
+            height: 100%;
+            max-width: 1180px;
+            margin: auto;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            min-height: 0
+        }
+
+        .page-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex: 0 0 auto
+        }
+
+        .kicker {
+            color: var(--gold);
+            font-size: 8px;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            margin: 0 0 6px
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin-top: 0
+        }
+
+        h1,
+        h2 {
+            font: 400 29px/1.08 var(--serif);
+            letter-spacing: -.025em;
+            margin-bottom: 0
+        }
+
+        .page-note {
+            color: var(--muted);
+            font-size: 9px;
+            line-height: 1.45;
+            text-align: right
+        }
+
+        .hero-layout {
+            height: 100%;
+            display: grid;
+            grid-template-rows: minmax(0, 1fr) auto;
+            gap: 13px;
+            padding: 14px 18px 16px;
+            max-width: 1180px;
+            margin: auto
+        }
+
+        .hero-card {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            background: #171411;
+            display: flex;
+            align-items: end;
+            min-height: 0
+        }
+
+        .hero-card:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            background: url("/Assets/Imagens/Cover.jpg") center 30%/cover;
+            opacity: .68
+        }
+
+        .hero-card:after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(90deg, rgba(13, 12, 11, .97), rgba(13, 12, 11, .78) 48%, rgba(13, 12, 11, .13)), linear-gradient(0deg, rgba(13, 12, 11, .75), transparent 65%)
+        }
+
+        .hero-copy {
+            padding: 22px;
+            max-width: 520px
+        }
+
+        .eyebrow {
+            color: var(--gold-light);
+            font-size: 8px;
+            font-weight: 600;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            margin-bottom: 13px
+        }
+
+        .hero-copy h1 {
+            font-size: clamp(35px, 8vw, 62px);
+            line-height: 1.04
+        }
+
+        .hero-copy h1 em {
+            color: var(--gold-light);
+            font-weight: 400
+        }
+
+        .rule {
+            width: 42px;
+            height: 2px;
+            background: var(--gold);
+            margin: 15px 0
+        }
+
+        .hero-copy p {
+            font-size: 11px;
+            line-height: 1.65;
+            color: #d1c7bb;
+            max-width: 320px;
+            margin-bottom: 14px
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px 13px;
+            color: #b9aea2;
+            font-size: 9px
+        }
+
+        .hero-meta span:before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            margin: 0 6px 1px 0
+        }
+
+        .home-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px
+        }
+
+        .home-bottom h2 {
+            font-size: 20px
+        }
+
+        .home-bottom p {
+            font-size: 9px;
+            color: var(--muted);
+            margin: 5px 0 0
+        }
+
+        .progress-card {
+            width: 42%;
+            max-width: 230px;
+            border: 1px solid var(--line);
+            background: linear-gradient(135deg, #211d19, #181614);
+            padding: 11px
+        }
+
+        .progress-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            color: #c9beb1;
+            font-size: 9px
+        }
+
+        .progress-head strong {
+            color: var(--gold-light);
+            font-weight: 500
+        }
+
+        .track {
+            height: 3px;
+            background: #40372e;
+            margin-top: 9px
+        }
+
+        .fill {
+            height: 100%;
+            width: 25%;
+            background: var(--gold);
+            transition: width .3s
+        }
+
+        .lesson-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-height: 0;
+            flex: 1
+        }
+
+        .video-panel {
+            background: #080808;
+            border: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            overflow: hidden
+        }
+
+        .video-screen {
+            aspect-ratio: 16/9;
+            max-height: 44%;
+            flex: 0 1 auto;
+            min-height: 100px;
+            position: relative;
+            display: grid;
+            place-items: center;
+            background: radial-gradient(ellipse at 60% 45%, rgba(176, 126, 80, .22), transparent 42%), linear-gradient(135deg, #29221b, #0b0b0b 68%)
+        }
+
+        .video-screen:before {
+            content: "AULA 01 / INTRODUÇÃO";
+            position: absolute;
+            top: 12px;
+            left: 13px;
+            font-size: 7px;
+            letter-spacing: .2em;
+            color: #d9c4a6
+        }
+
+        .play {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid rgba(227, 198, 156, .8);
+            background: rgba(16, 14, 12, .45);
+            color: var(--gold-light);
+            font-size: 19px
+        }
+
+        .video-caption {
+            position: absolute;
+            bottom: 10px;
+            left: 13px;
+            right: 13px;
+            display: flex;
+            justify-content: space-between;
+            color: #c5b9aa;
+            font-size: 9px
+        }
+
+        .video-info {
+            padding: 12px;
+            min-height: 0
+        }
+
+        .video-info h3 {
+            font: 400 18px var(--serif);
+            margin: 0 0 5px
+        }
+
+        .video-info p {
+            font-size: 9px;
+            line-height: 1.5;
+            color: var(--muted);
+            margin: 0
+        }
+
+        .controls {
+            display: flex;
+            gap: 7px;
+            margin-top: 10px;
+            flex-wrap: wrap
+        }
+
+        .btn {
+            border: 1px solid rgba(201, 167, 121, .45);
+            background: transparent;
+            color: var(--gold-light);
+            padding: 9px 11px;
+            font-size: 9px
+        }
+
+        .btn.primary {
+            background: var(--gold);
+            color: #17120e;
+            border-color: var(--gold)
+        }
+
+        .lesson-switcher {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 8px;
+            padding: 10px;
+            background: var(--panel);
+            border: 1px solid var(--line)
+        }
+
+        .lesson-switcher .btn {
+            white-space: nowrap;
+            padding: 10px 9px
+        }
+
+        .lesson-switcher .btn:disabled {
+            opacity: .3;
+            cursor: not-allowed
+        }
+
+        .lesson-current {
+            text-align: center;
+            min-width: 0
+        }
+
+        .lesson-current strong {
+            display: block;
+            color: var(--gold-light);
+            font: 14px var(--serif);
+            white-space: nowrap
+        }
+
+        .lesson-current small {
+            display: block;
+            color: var(--muted);
+            font-size: 8px;
+            margin-top: 3px;
+            white-space: nowrap
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 9px;
+            min-height: 0
+        }
+
+        .resource-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            min-width: 0
+        }
+
+        .resource-icon {
+            width: 34px;
+            height: 34px;
+            flex: 0 0 auto;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(201, 167, 121, .35);
+            color: var(--gold-light);
+            font: 15px var(--serif)
+        }
+
+        .resource-card strong {
+            display: block;
+            font-size: 10px;
+            font-weight: 500;
+            margin-bottom: 4px
+        }
+
+        .resource-card small {
+            display: block;
+            color: var(--muted);
+            font-size: 8px
+        }
+
+        .download {
+            margin-left: auto;
+            color: var(--gold-light);
+            font-size: 16px
+        }
+
+        .recommend-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 9px;
+            min-height: 0
+        }
+
+        .recommend-card {
+            display: grid;
+            grid-template-columns: 76px 1fr;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            overflow: hidden;
+            min-height: 0
+        }
+
+        .thumb {
+            display: grid;
+            place-items: center;
+            color: var(--gold-light);
+            font: 22px var(--serif);
+            background: linear-gradient(145deg, #453225, #171310)
+        }
+
+        .recommend-card:nth-child(2) .thumb {
+            background: linear-gradient(145deg, #34302a, #151413)
+        }
+
+        .recommend-card:nth-child(3) .thumb {
+            background: linear-gradient(145deg, #302b32, #151214)
+        }
+
+        .recommend-copy {
+            padding: 10px;
+            align-self: center
+        }
+
+        .recommend-copy small {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: .13em;
+            font-size: 7px
+        }
+
+        .recommend-copy strong {
+            display: block;
+            font: 14px var(--serif);
+            margin: 4px 0
+        }
+
+        .recommend-copy span {
+            color: var(--muted);
+            font-size: 8px
+        }
+
+        .social-wrap {
+            height: 100%;
+            display: flex;
+            align-items: center
+        }
+
+        .social-panel {
+            width: 100%;
+            border: 1px solid var(--line);
+            padding: 20px;
+            background: linear-gradient(120deg, rgba(201, 167, 121, .10), transparent 70%), var(--panel)
+        }
+
+        .social-panel h2 {
+            font-size: 25px;
+            margin: 0 0 8px
+        }
+
+        .social-panel p {
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.6;
+            max-width: 440px;
+            margin-bottom: 16px
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        .social-links a {
+            border: 1px solid var(--line);
+            padding: 10px 12px;
+            color: #d9cbb9;
+            font-size: 9px
+        }
+
+        .bottom-nav {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 2px;
+            padding: 7px 7px calc(7px + env(safe-area-inset-bottom));
+            background: rgba(20, 18, 16, .97);
+            border-top: 1px solid var(--line);
+            z-index: 6
+        }
+
+        .nav-item {
+            border: 0;
+            background: none;
+            display: grid;
+            justify-items: center;
+            align-content: center;
+            gap: 4px;
+            color: #91877d;
+            font-size: 8px;
+            padding: 3px
+        }
+
+        .nav-item .nav-icon {
+            font-size: 16px;
+            line-height: 1
+        }
+
+        .nav-item.active {
+            color: var(--gold-light)
+        }
+
+        @media(min-width:700px) {
+            .app {
+                grid-template-rows: 68px minmax(0, 1fr) 0
+            }
+
+            .topbar-inner {
+                padding: 0 32px
+            }
+
+            .header-links {
+                display: flex
+            }
+
+            .bottom-nav {
+                display: none
+            }
+
+            .page {
+                padding: 28px 32px
+            }
+
+            .hero-layout {
+                padding: 22px 32px 28px
+            }
+
+            .hero-copy {
+                padding: 42px
+            }
+
+            .hero-card:after {
+                background: linear-gradient(90deg, rgba(13, 12, 11, .98), rgba(13, 12, 11, .82) 43%, rgba(13, 12, 11, .08))
+            }
+
+            .hero-copy p {
+                font-size: 12px
+            }
+
+            .home-bottom h2 {
+                font-size: 24px
+            }
+
+            .lesson-layout {
+                gap: 12px
+            }
+
+            .video-screen {
+                max-height: none;
+                flex: 0 0 auto
+            }
+
+            .video-info {
+                padding: 18px
+            }
+
+            .video-info h3 {
+                font-size: 22px
+            }
+
+            .video-info p {
+                font-size: 11px
+            }
+
+            .lesson-switcher {
+                padding: 12px 14px
+            }
+
+            .lesson-current strong {
+                font-size: 16px
+            }
+
+            .lesson-current small {
+                font-size: 9px
+            }
+
+            .resource-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                align-content: start
+            }
+
+            .resource-card {
+                padding: 17px
+            }
+
+            .recommend-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                align-content: start
+            }
+
+            .recommend-card {
+                grid-template-columns: 1fr;
+                grid-template-rows: minmax(110px, 1fr) auto
+            }
+
+            .recommend-copy {
+                padding: 14px
+            }
+
+            .recommend-copy strong {
+                font-size: 16px
+            }
+
+            .social-panel {
+                padding: 34px
+            }
+
+            .social-panel h2 {
+                font-size: 32px
+            }
+        }
+
+        @media(max-height:650px) and (max-width:699px) {
+            .app {
+                grid-template-rows: 56px minmax(0, 1fr) 58px
+            }
+
+            .page {
+                padding: 12px 14px
+            }
+
+            .page-head {
+                margin-bottom: 10px
+            }
+
+            .page-head h1 {
+                font-size: 24px
+            }
+
+            .hero-layout {
+                padding: 10px 14px
+            }
+
+            .hero-copy {
+                padding: 16px
+            }
+
+            .hero-copy h1 {
+                font-size: 34px
+            }
+
+            .hero-copy p {
+                font-size: 9px;
+                margin-bottom: 8px
+            }
+
+            .eyebrow {
+                margin-bottom: 8px
+            }
+
+            .rule {
+                margin: 9px 0
+            }
+
+            .home-bottom h2 {
+                font-size: 17px
+            }
+
+            .lesson-switcher {
+                padding: 7px
+            }
+
+            .lesson-switcher .btn {
+                padding: 8px 6px;
+                font-size: 8px
+            }
+
+            .lesson-current strong {
+                font-size: 12px
+            }
+
+            .resource-card {
+                padding: 9px
+            }
+
+            .recommend-card {
+                grid-template-columns: 62px 1fr
+            }
+
+            .recommend-copy {
+                padding: 7px
+            }
+
+            .recommend-copy strong {
+                font-size: 12px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *:before,
+            *:after {
+                animation: none !important;
+                transition: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <header class="topbar">
+            <div class="topbar-inner">
+                <a class="brand" href="#inicio" data-page="inicio"><span class="brand-mark">D</span><span><span
+                            class="brand-name">Jornada Digital</span><span class="brand-sub">Área de
+                            estudos</span></span></a>
+                <nav class="header-links" aria-label="Navegação principal">
+                    <button data-page="aulas">Aulas</button><button data-page="materiais">Materiais</button><button
+                        data-page="videos">Recomendados</button><button data-page="sociais">Sociais</button>
+                </nav><span class="avatar">AL</span>
+            </div>
+        </header>
+
+        <main>
+            <section class="view active" id="view-inicio" data-view="inicio">
+                <div class="hero-layout">
+                    <div class="hero-card">
+                        <div class="hero-copy">
+                            <div class="eyebrow">Estratégia · Criatividade · Planejamento</div>
+                            <h1>Desenhando<br>Um Modelo De<br><em>Negócios.</em></h1>
+                            <div class="rule"></div>
+                            <p>Transformando ideias em possibilidades. Um espaço para aprender, organizar pensamentos e
+                                construir algo consistente.</p>
+                            <div class="hero-meta"><span>Curso livre</span><span>Conteúdo sob demanda</span><span>Acesso
+                                    contínuo</span></div>
+                        </div>
+                    </div>
+                    <div class="home-bottom">
+                        <div>
+                            <h2>Bem-vindo de volta.</h2>
+                            <p>Continue sua jornada de aprendizado.</p>
+                        </div>
+                        <div class="progress-card">
+                            <div class="progress-head"><span>Progresso do curso</span><strong id="progress-label">1 de 4
+                                    aulas</strong></div>
+                            <div class="track">
+                                <div class="fill" id="progress-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="view" id="view-aulas" data-view="aulas">
+                <div class="page">
+                    <div class="page-head">
+                        <div>
+                            <p class="kicker">01 / Conteúdo principal</p>
+                            <h1>Aulas</h1>
+                        </div>
+                        <div class="page-note">Selecione uma aula<br>para continuar estudando.</div>
+                    </div>
+                    <div class="lesson-layout">
+                        <article class="video-panel">
+                            <div class="video-screen" id="video-screen"><button class="play" id="play-button"
+                                    aria-label="Reproduzir prévia">▶</button>
+                                <div class="video-caption"><span id="video-chapter">CAPÍTULO 01</span><span
+                                        id="video-time">12:40</span></div>
+                            </div>
+                            <div class="video-info">
+                                <h3 id="video-title">Comece pelo fundamento.</h3>
+                                <p id="video-description">Uma introdução às ideias que sustentam um modelo de negócios:
+                                    clareza, valor e relacionamento com o público.</p>
+                                <div class="controls"><button class="btn primary" id="complete-button">Marcar como
+                                        concluída</button><button class="btn" id="notes-button">Minhas
+                                        anotações</button></div>
+                            </div>
+                        </article>
+                        <div class="lesson-switcher" aria-label="Navegação entre aulas">
+                            <button class="btn" id="previous-lesson" type="button">← Aula anterior</button>
+                            <div class="lesson-current"><strong id="lesson-counter">Aula 01 de 04</strong><small
+                                    id="lesson-short-title">Comece pelo fundamento</small></div>
+                            <button class="btn primary" id="next-lesson" type="button">Próxima aula →</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="view" id="view-materiais" data-view="materiais">
+                <div class="page">
+                    <div class="page-head">
+                        <div>
+                            <p class="kicker">02 / Biblioteca</p>
+                            <h1>Materiais</h1>
+                        </div>
+                        <div class="page-note">Arquivos para acompanhar<br>seu processo.</div>
+                    </div>
+                    <div class="resource-grid">
+                        <a class="resource-card" href="#" data-resource><span
+                                class="resource-icon">PDF</span><span><strong>Caderno de estudos</strong><small>Material
+                                    complementar · PDF</small></span><span class="download">↓</span></a>
+                        <a class="resource-card" href="#" data-resource><span
+                                class="resource-icon">✎</span><span><strong>Mapa de ideias</strong><small>Exercício
+                                    prático · PDF</small></span><span class="download">↓</span></a>
+                        <a class="resource-card" href="#" data-resource><span
+                                class="resource-icon">TXT</span><span><strong>Resumo dos
+                                    capítulos</strong><small>Consulta rápida · Documento</small></span><span
+                                class="download">↓</span></a>
+                        <a class="resource-card" href="#" data-resource><span
+                                class="resource-icon">↗</span><span><strong>Referências do curso</strong><small>Livros,
+                                    artigos e links</small></span><span class="download">↓</span></a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="view" id="view-videos" data-view="videos">
+                <div class="page">
+                    <div class="page-head">
+                        <div>
+                            <p class="kicker">03 / Para ir além</p>
+                            <h1>Vídeos recomendados</h1>
+                        </div>
+                        <div class="page-note">Novas perspectivas<br>para suas ideias.</div>
+                    </div>
+                    <div class="recommend-grid">
+                        <a class="recommend-card" href="#" data-video>
+                            <div class="thumb">01</div>
+                            <div class="recommend-copy"><small>Estratégia</small><strong>Como construir uma
+                                    audiência</strong><span>Vídeo recomendado · 18 min</span></div>
+                        </a>
+                        <a class="recommend-card" href="#" data-video>
+                            <div class="thumb">02</div>
+                            <div class="recommend-copy"><small>Comunidade</small><strong>O valor de criar
+                                    conexões</strong><span>Vídeo recomendado · 24 min</span></div>
+                        </a>
+                        <a class="recommend-card" href="#" data-video>
+                            <div class="thumb">03</div>
+                            <div class="recommend-copy"><small>Branding</small><strong>Marcas que constroem
+                                    significado</strong><span>Vídeo recomendado · 16 min</span></div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="view" id="view-sociais" data-view="sociais">
+                <div class="page social-wrap">
+                    <div class="social-panel">
+                        <p class="kicker">04 / Conexões</p>
+                        <h2>Continue a conversa.</h2>
+                        <p>Acompanhe os canais, compartilhe suas ideias e fique por dentro de novos conteúdos e
+                            atualizações.</p>
+                        <div class="social-links"><a href="#" target="_blank" rel="noreferrer">Instagram ↗</a><a
+                                href="#" target="_blank" rel="noreferrer">YouTube ↗</a><a href="#" target="_blank"
+                                rel="noreferrer">Comunidade ↗</a></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <nav class="bottom-nav" aria-label="Navegação rápida">
+            <button class="nav-item active" data-page="inicio"><span
+                    class="nav-icon">⌂</span><span>Início</span></button>
+            <button class="nav-item" data-page="aulas"><span class="nav-icon">▣</span><span>Aulas</span></button>
+            <button class="nav-item" data-page="materiais"><span
+                    class="nav-icon">▤</span><span>Materiais</span></button>
+            <button class="nav-item" data-page="videos"><span class="nav-icon">▷</span><span>Vídeos</span></button>
+            <button class="nav-item" data-page="sociais"><span class="nav-icon">◎</span><span>Sociais</span></button>
+        </nav>
+    </div>
+    <script>
+        const pages = ["inicio", "aulas", "materiais", "videos", "sociais"];
+
+        function showPage(page, updateHash = true) {
+            if (!pages.includes(page)) page = "inicio";
+            document
+                .querySelectorAll("[data-view]")
+                .forEach((view) =>
+                    view.classList.toggle("active", view.dataset.view === page),
+                );
+            document
+                .querySelectorAll("[data-page]")
+                .forEach((link) =>
+                    link.classList.toggle("active", link.dataset.page === page),
+                );
+            if (updateHash && location.hash !== "#" + page)
+                history.pushState({ page }, "", "#" + page);
+        }
+
+        document.querySelectorAll("[data-page]").forEach((link) =>
+            link.addEventListener("click", (event) => {
+                event.preventDefault();
+                showPage(link.dataset.page);
+            }),
+        );
+
+        window.addEventListener("popstate", () =>
+            showPage(location.hash.slice(1) || "inicio", false),
+        );
+            
+        showPage(location.hash.slice(1) || "inicio", false);
+
+
+        const lessons = [
+            {
+                title: "Comece pelo fundamento.",
+                chapter: "CAPÍTULO 01",
+                time: "12:40",
+                description:
+                    "Uma introdução às ideias que sustentam um modelo de negócios: clareza, valor e relacionamento com o público.",
+            },
+            {
+                title: "Construindo uma comunidade.",
+                chapter: "CAPÍTULO 02",
+                time: "18:25",
+                description:
+                    "Entenda como relações consistentes, confiança e participação podem formar a base de um projeto.",
+            },
+            {
+                title: "Autoridade e identidade.",
+                chapter: "CAPÍTULO 03",
+                time: "15:10",
+                description:
+                    "Explore posicionamento, identidade e a percepção de valor que diferencia uma marca.",
+            },
+            {
+                title: "Possibilidades de monetização.",
+                chapter: "CAPÍTULO 04",
+                time: "21:05",
+                description:
+                    "Conheça caminhos para transformar atenção, relacionamento e valor em possibilidades de negócio.",
+            },
+        ];
+
+        const completed = new Set([0]);
+
+        let current = 0;
+
+        function updateProgress() {
+            const n = completed.size;
+            document.querySelector("#progress-fill").style.width =
+                `${(n / lessons.length) * 100}%`;
+            document.querySelector("#progress-label").textContent =
+                `${n} de ${lessons.length} aulas`;
+        }
+
+        function selectLesson(index) {
+            current = index;
+            const item = lessons[index];
+            document.querySelector("#video-title").textContent = item.title;    
+            document.querySelector("#video-chapter").textContent = item.chapter;
+            document.querySelector("#video-time").textContent = item.time;
+            document.querySelector("#video-description").textContent = item.description;
+            document.querySelector("#lesson-counter").textContent =
+                `Aula ${String(index + 1).padStart(2, "0")} de ${String(lessons.length).padStart(2, "0")}`;
+            document.querySelector("#lesson-short-title").textContent =
+                item.title.replace(/\.$/, "");
+            document.querySelector("#previous-lesson").disabled = index === 0;
+            document.querySelector("#next-lesson").disabled =
+                index === lessons.length - 1;
+            document.querySelector("#complete-button").textContent = completed.has(
+                index,
+            )
+                ? "Aula concluída ✓"
+                : "Marcar como concluída";
+            document.querySelector("#video-screen").style.background =
+                `radial-gradient(ellipse at 60% 45%,rgba(176,126,80,${0.16 + index * 0.035}),transparent 42%),linear-gradient(135deg,#29221b,#0b0b0b 68%)`;
+        }
+
+
+        document.querySelector("#previous-lesson").addEventListener("click", () => {
+            if (current > 0) selectLesson(current - 1);
+        });
+
+
+        document.querySelector("#next-lesson").addEventListener("click", () => {
+            if (current < lessons.length - 1) selectLesson(current + 1);
+        });
+
+        document.querySelector("#complete-button").addEventListener("click", () => {
+            completed.has(current) ? completed.delete(current) : completed.add(current);
+            selectLesson(current);
+            updateProgress();
+        });
+
+        document.querySelector("#play-button").addEventListener("click", () => {
+            const button = document.querySelector("#play-button");
+            button.textContent = "Ⅱ";
+            button.setAttribute("aria-label", "Prévia em pausa");
+            document.querySelector("#video-chapter").textContent =
+                lessons[current].chapter + " · PRÉVIA";
+            setTimeout(() => {
+                button.textContent = "▶";
+                button.setAttribute("aria-label", "Reproduzir prévia");
+                document.querySelector("#video-chapter").textContent =
+                    lessons[current].chapter;
+            }, 1400);
+        });
+
+
+        document.querySelector("#notes-button").addEventListener("click", () => {
+            const note = prompt("Escreva uma anotação para esta aula:");
+            if (note?.trim()) alert("Anotação registrada nesta sessão do navegador.");
+        });
+
+        document.querySelectorAll("[data-resource],[data-video]").forEach((link) =>
+            link.addEventListener("click", (event) => {
+                if (link.getAttribute("href") === "#") {
+                    event.preventDefault();
+                    alert("Adicione aqui o link do material ou vídeo correspondente.");
+                }
+            }),
+        );
+        
+        updateProgress();
+
+    </script>
+</body>
+
+</html>

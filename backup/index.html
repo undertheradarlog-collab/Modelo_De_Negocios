@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Desenhando Um Modelo De Negócios — transforme ideias em possibilidades.">
+  <title>Desenhando Um Modelo De Negócios</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,500&display=swap');
+
+    :root {
+      color-scheme: dark;
+      --page: #111110;
+      --surface: #191817;
+      --text: #f2eee7;
+      --muted: #a7a098;
+      --gold: #c9a477;
+      --line: rgba(201, 164, 119, .24);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .site-shell {
+      overflow: hidden;
+    }
+
+    .topbar {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .brand-mark {
+      width: 23px;
+      height: 23px;
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-family: var(--serif);
+      font-size: 14px;
+      transform: rotate(45deg);
+    }
+
+    .brand-mark span {
+      transform: rotate(-45deg);
+    }
+
+    .nav-link {
+      color: #d5cec4;
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: color .25s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--gold);
+    }
+
+    .hero {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      min-height: 650px;
+      padding: 70px 0 78px;
+      display: grid;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .hero-copy {
+      order: 2;
+      max-width: 560px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold);
+      font-size: 9px;
+      line-height: 1.7;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    h1 {
+      margin: 25px 0 18px;
+      max-width: 620px;
+      font: 400 clamp(42px, 10vw, 76px)/1.04 var(--serif);
+      letter-spacing: -.045em;
+    }
+
+    h1 em {
+      color: var(--gold);
+      font-weight: 400;
+    }
+
+    .hero-description {
+      max-width: 390px;
+      color: #b9b1a7;
+      font: 400 17px/1.7 var(--serif);
+    }
+
+    .hero-rule {
+      width: 46px;
+      height: 2px;
+      background: var(--gold);
+      margin: 28px 0 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 32px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 50px;
+      padding: 0 22px;
+      background: var(--gold);
+      color: #171411;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      transition: background .25s ease, transform .25s ease;
+    }
+
+    .button:hover {
+      background: #dfbd91;
+      transform: translateY(-2px);
+    }
+
+    .text-link {
+      color: #d0c8be;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 5px;
+    }
+
+    .hero-art {
+      order: 1;
+      width: min(100%, 380px);
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .hero-art::before {
+      content: "";
+      position: absolute;
+      inset: 12% -8% 8% 18%;
+      border: 1px solid rgba(201, 164, 119, .22);
+      z-index: 0;
+    }
+
+    .cover-frame {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      background: #24211e;
+      box-shadow: 0 28px 75px rgba(0, 0, 0, .48);
+      transform: rotate(-2deg);
+      transition: transform .5s ease;
+    }
+
+    .cover-frame:hover {
+      transform: rotate(0) translateY(-5px);
+    }
+
+    .cover-frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .cover-caption {
+      position: absolute;
+      right: -24px;
+      bottom: 28px;
+      z-index: 2;
+      padding: 13px 16px;
+      background: #1b1917;
+      border: 1px solid var(--line);
+      color: var(--gold);
+      font-size: 9px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+    }
+
+    .intro {
+      padding: 76px 20px 82px;
+      background: #eae5dc;
+      color: #211e1a;
+      text-align: center;
+    }
+
+    .section-inner {
+      width: min(760px, 100%);
+      margin: 0 auto;
+    }
+
+    .intro .eyebrow {
+      justify-content: center;
+      color: #8e6d49;
+    }
+
+    .intro .eyebrow::before {
+      background: #8e6d49;
+    }
+
+    .intro h2,
+    .section-heading {
+      margin: 22px auto 16px;
+      font: 400 clamp(31px, 7vw, 49px)/1.15 var(--serif);
+      letter-spacing: -.03em;
+    }
+
+    .intro p {
+      max-width: 590px;
+      margin: 0 auto;
+      color: #625b52;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .video-section {
+      width: min(1000px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 88px 0 96px;
+    }
+
+    .section-top {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .section-top .eyebrow {
+      justify-content: center;
+    }
+
+    .section-top h2 {
+      margin: 18px 0 12px;
+      font: 400 clamp(32px, 7vw, 48px)/1.15 var(--serif);
+    }
+
+    .section-top p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #050505;
+      border: 1px solid var(--line);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, .3);
+    }
+
+    .video-frame video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .video-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 15px;
+      color: #827b72;
+      font-size: 9px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .details {
+      padding: 76px 20px;
+      background: var(--surface);
+      border-top: 1px solid rgba(255, 255, 255, .06);
+      border-bottom: 1px solid rgba(255, 255, 255, .06);
+    }
+
+    .details-grid {
+      width: min(900px, 100%);
+      margin: 0 auto;
+      display: grid;
+      gap: 34px;
+    }
+
+    .details h2 {
+      margin: 0 0 15px;
+      font: 400 clamp(30px, 7vw, 44px)/1.15 var(--serif);
+    }
+
+    .details-copy {
+      color: #aaa198;
+      font-size: 13px;
+      line-height: 1.9;
+      max-width: 480px;
+    }
+
+    .points {
+      display: grid;
+      gap: 0;
+    }
+
+    .point {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .09);
+    }
+
+    .point-number {
+      color: var(--gold);
+      font: italic 18px var(--serif);
+    }
+
+    .point strong {
+      display: block;
+      margin-bottom: 5px;
+      font: 400 18px var(--serif);
+    }
+
+    .point span:last-child {
+      color: #928a81;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .closing {
+      padding: 88px 20px 92px;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 100%, rgba(126, 83, 57, .16), transparent 60%);
+    }
+
+    .closing .eyebrow {
+      justify-content: center;
+    }
+
+    .closing h2 {
+      max-width: 650px;
+      margin: 22px auto 18px;
+      font: 400 clamp(35px, 8vw, 58px)/1.12 var(--serif);
+      letter-spacing: -.035em;
+    }
+
+    .closing p {
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    footer {
+      padding: 24px 20px;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      color: #716a62;
+      text-align: center;
+      font-size: 9px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (min-width: 760px) {
+      .topbar {
+        min-height: 82px;
+      }
+
+      .hero {
+        grid-template-columns: 1.05fr .95fr;
+        gap: 80px;
+        min-height: 760px;
+        padding: 90px 0;
+      }
+
+      .hero-copy {
+        order: 1;
+      }
+
+      .hero-art {
+        order: 2;
+        width: min(100%, 410px);
+      }
+
+      .hero-description {
+        font-size: 19px;
+      }
+
+      .details-grid {
+        grid-template-columns: .9fr 1.1fr;
+        gap: 90px;
+        align-items: center;
+      }
+
+      .intro {
+        padding: 105px 20px 110px;
+      }
+
+      .video-section {
+        padding: 110px 0 120px;
+      }
+
+      .closing {
+        padding: 115px 20px 120px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+
+
+
+
+
+
+
+    .__preload_video_container {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Página inicial">
+        <span class="brand-mark"><span>D</span></span>
+        <span>Jornada Digital</span>
+      </a>
+      <a class="nav-link" href="#livro">Conheça o livro <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">Estratégia · Criatividade · Planejamento</div>
+          <h1>Desenhando<br>Um Modelo De<br><em>Negócios.</em></h1>
+          <p class="hero-description">Transformando ideias em possibilidades.</p>
+          <div class="hero-rule"></div>
+          <p class="hero-description">Um convite para pensar a construção de um negócio digital com mais intenção,
+            consistência e identidade.</p>
+          <div class="hero-actions">
+            <a class="button" href="#livro">Conhecer o livro <span aria-hidden="true">→</span></a>
+            <a class="text-link">Assistir apresentação</a>
+          </div>
+        </div>
+
+        <div class="hero-art reveal" id="livro">
+          <div class="cover-frame">
+            <img src="/cover.png" alt="Capa do livro Desenhando Um Modelo De Negócios">
+          </div>
+          <div class="cover-caption">Uma jornada de ideias</div>
+        </div>
+      </section>
+
+      <section class="intro">
+        <div class="section-inner reveal">
+          <div class="eyebrow">Mais do que uma ideia</div>
+          <h2>Um modelo começa<br>com uma visão.</h2>
+          <p>Construir um negócio é conectar ideias, pessoas e possibilidades. Este livro reúne reflexões para ajudar
+            você a enxergar os elementos que dão forma a um projeto e a transformar intenção em algo consistente.</p>
+        </div>
+      </section>
+
+      <section class="video-section" id="apresentacao">
+        <div class="section-top reveal">
+          <div class="eyebrow">Assista à apresentação</div>
+          <h2>Conheça a proposta.</h2>
+          <p>Uma breve introdução ao conteúdo e às ideias por trás do livro.</p>
+        </div>
+        <div class="video-frame reveal">
+
+
+          <iframe src="https://www.youtube.com/embed/2SuXQDn-n70?si=RSsi-p0bO4kDZoUS"
+            class="__preload_video_container"></iframe>
+        </div>
+        <div class="video-note">
+          <span>Desenhando Um Modelo De Negócios</span>
+          <span>Vídeo de apresentação</span>
+        </div>
+      </section>
+
+      <section class="details">
+        <div class="details-grid">
+          <div class="reveal">
+            <div class="eyebrow">O que você vai encontrar</div>
+            <h2>Ideias que se conectam.</h2>
+            <p class="details-copy">Uma leitura sobre os fundamentos que ajudam a sustentar um projeto digital: a
+              relação com o público, a construção de valor e as diferentes formas de transformar uma audiência em um
+              negócio.</p>
+          </div>
+          <div class="points reveal">
+            <div class="point">
+              <span class="point-number">01</span>
+              <div><strong>Comunidade</strong><span>Construir relações que vão além de uma simples audiência.</span>
+              </div>
+            </div>
+            <div class="point">
+              <span class="point-number">02</span>
+              <div><strong>Autoridade e identidade</strong><span>Desenvolver confiança e uma percepção de valor
+                  consistente.</span></div>
+            </div>
+            <div class="point">
+              <span class="point-number">03</span>
+              <div><strong>Monetização</strong><span>Explorar caminhos para transformar valor em possibilidades.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing">
+        <div class="reveal">
+          <div class="eyebrow">Comece a desenhar</div>
+          <h2>Toda grande construção começa com uma ideia.</h2>
+          <p>Descubra novas perspectivas para desenvolver seu próprio modelo de negócios.</p>
+          <a class="button" href="#livro">Acessar o livro <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer>Jornada Digital · Desenhando Um Modelo De Negócios</footer>
+  </div>
+
+  
+  <script>
+
+
+
+
+    const STORAGE_KEY = "__page_tracker_data_v1";
+    const SESSION_KEY = "__page_tracker_session_v1";
+    const MAX_EVENTS = 1500;
+    const startedAt = Date.now();
+    const sessionId = sessionStorage.getItem(SESSION_KEY) ||
+      ("session_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 9));
+    sessionStorage.setItem(SESSION_KEY, sessionId);
+
+    const readStoredData = () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && Array.isArray(saved.events)) return saved;
+      } catch (error) { }
+      return {
+        version: 1,
+        sessionId,
+        page: location.href,
+        title: document.title,
+        startedAt: new Date().toISOString(),
+        events: [],
+        summary: {
+          clicks: 0,
+          maxScroll: 0,
+          activeTimeMs: 0,
+          video: { played: false, completed: false, maxPosition: 0, watchedSeconds: 0, duration: 0 }
+        }
+      };
+    };
+
+    const data = readStoredData();
+    data.sessionId = sessionId;
+    data.page = location.href;
+    data.title = document.title;
+    data.events ||= [];
+    data.summary ||= {};
+    data.summary.video ||= { played: false, completed: false, maxPosition: 0, watchedSeconds: 0, duration: 0 };
+
+    let lastActivityAt = Date.now();
+    let lastVideoPosition = null;
+    let videoTimer = null;
+    let currentVisibleSection = null;
+    let sectionEnteredAt = 0;
+    let maxScroll = Number(data.summary.maxScroll || 0);
+    let activeTimeMs = Number(data.summary.activeTimeMs || 0);
+    let lastActiveTick = Date.now();
+
+    const cleanText = (value, limit = 120) => String(value || "").replace(/\s+/g, " ").trim().slice(0, limit);
+    const elementName = (element) => {
+      if (!element) return "unknown";
+      return cleanText(
+        element.getAttribute("data-track-name") || element.getAttribute("aria-label") ||
+        element.innerText || element.textContent || element.getAttribute("title") ||
+        element.getAttribute("alt") || element.id || element.className || element.tagName,
+        120
+      );
+    };
+    const save = () => {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (error) { }
+    };
+    const track = (type, details = {}) => {
+      data.events.push({
+        type,
+        at: new Date().toISOString(),
+        elapsedMs: Date.now() - startedAt,
+        ...details
+      });
+      if (data.events.length > MAX_EVENTS) data.events.splice(0, data.events.length - MAX_EVENTS);
+      save();
+    };
+
+    const updateActivity = () => {
+      const now = Date.now();
+      if (!document.hidden && now - lastActivityAt < 60000) activeTimeMs += Math.max(0, now - lastActiveTick);
+      lastActiveTick = now;
+      data.summary.activeTimeMs = activeTimeMs;
+    };
+
+    // Cliques em botões, links e demais elementos interativos.
+    document.addEventListener("click", (event) => {
+      const target = event.target.closest('a, button, [role="button"], input[type="button"], input[type="submit"], [data-track]');
+      if (!target) return;
+      data.summary.clicks = Number(data.summary.clicks || 0) + 1;
+      const link = target.matches("a") ? target : null;
+      track("click", {
+        element: target.tagName.toLowerCase(),
+        name: elementName(target),
+        id: target.id || null,
+        classes: typeof target.className === "string" ? cleanText(target.className, 100) : null,
+        href: link ? link.href : null,
+        destination: link ? (link.hash || (new URL(link.href, location.href).origin !== location.origin ? "external" : null)) : null
+      });
+      if (link && link.href && new URL(link.href, location.href).origin !== location.origin) {
+        track("external_link_click", { name: elementName(target), href: link.href });
+      }
+      lastActivityAt = Date.now();
+    }, true);
+
+    // Registra envio de formulário sem coletar campos, senhas ou dados pessoais.
+    document.addEventListener("submit", (event) => {
+      const form = event.target;
+      track("form_submit", { id: form.id || null, name: form.getAttribute("name") || null });
+    }, true);
+
+    // Profundidade máxima do scroll.
+    const measureScroll = () => {
+      const doc = document.documentElement;
+      const scrollable = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const percent = Math.min(100, Math.round((window.scrollY / scrollable) * 100));
+      if (percent > maxScroll) {
+        maxScroll = percent;
+        data.summary.maxScroll = maxScroll;
+        track("scroll_depth", { percent: maxScroll });
+      }
+    };
+    window.addEventListener("scroll", measureScroll, { passive: true });
+    window.addEventListener("resize", measureScroll, { passive: true });
+
+    // Tempo em que cada seção permanece visível.
+    const finishSection = () => {
+      if (!currentVisibleSection || !sectionEnteredAt) return;
+      const durationMs = Date.now() - sectionEnteredAt;
+      const key = currentVisibleSection;
+      data.summary.sections ||= {};
+      data.summary.sections[key] = (data.summary.sections[key] || 0) + durationMs;
+      track("section_time", { section: key, durationMs });
+      currentVisibleSection = null;
+      sectionEnteredAt = 0;
+    };
+    if ("IntersectionObserver" in window) {
+      const sectionObserver = new IntersectionObserver((entries) => {
+        const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) {
+          const section = visible.target;
+          const key = section.id || section.getAttribute("data-track-name") || section.className || section.tagName.toLowerCase();
+          if (key !== currentVisibleSection) {
+            finishSection();
+            currentVisibleSection = cleanText(key, 100);
+            sectionEnteredAt = Date.now();
+            track("section_view", { section: currentVisibleSection });
+          }
+        }
+      }, { threshold: [0.25, 0.5, 0.75] });
+      document.querySelectorAll("main section, header, footer").forEach(section => sectionObserver.observe(section));
+    }
+
+    // Atividade, inatividade e visibilidade da aba.
+    ["pointerdown", "keydown", "touchstart", "mousemove"].forEach(type => {
+      document.addEventListener(type, () => { lastActivityAt = Date.now(); }, { passive: true });
+    });
+    document.addEventListener("visibilitychange", () => {
+      updateActivity();
+      track(document.hidden ? "tab_hidden" : "tab_visible");
+      if (document.hidden) finishSection();
+      else lastActivityAt = Date.now();
+    });
+    window.addEventListener("focus", () => track("window_focus"));
+    window.addEventListener("blur", () => track("window_blur"));
+
+    // Integração com o YouTube IFrame Player API.
+    const videoFrame = document.getElementById("page-tracking-video");
+    const videoSummary = data.summary.video;
+    const recordVideo = (event, extra = {}) => track("video_" + event, {
+      currentTime: Math.round(Number(extra.currentTime || 0)),
+      duration: Math.round(Number(extra.duration || videoSummary.duration || 0)),
+      ...extra
+    });
+    const loadYouTubeAPI = () => {
+      if (window.YT && window.YT.Player) { createYouTubePlayer(); return; }
+      if (document.querySelector('script[data-youtube-iframe-api]')) return;
+      const script = document.createElement("script");
+      script.src = "https://www.youtube.com/iframe_api";
+      script.async = true;
+      script.dataset.youtubeIframeApi = "true";
+      document.head.appendChild(script);
+    };
+    let youtubePlayer = null;
+    const createYouTubePlayer = () => {
+      if (!videoFrame || youtubePlayer || !window.YT || !window.YT.Player) return;
+      youtubePlayer = new YT.Player(videoFrame, {
+        events: {
+          onReady: (event) => {
+            try { videoSummary.duration = event.target.getDuration() || 0; save(); } catch (error) { }
+            track("video_ready", { provider: "youtube" });
+          },
+          onStateChange: (event) => {
+            const states = { "-1": "unstarted", "0": "ended", "1": "playing", "2": "paused", "3": "buffering", "5": "cued" };
+            const state = states[event.data] || "unknown";
+            let currentTime = 0, duration = 0;
+            try { currentTime = event.target.getCurrentTime(); duration = event.target.getDuration(); } catch (error) { }
+            videoSummary.duration = duration || videoSummary.duration;
+            if (state === "playing") {
+              videoSummary.played = true;
+              lastVideoPosition = currentTime;
+              if (!videoTimer) videoTimer = setInterval(() => {
+                if (!youtubePlayer || document.hidden) return;
+                let position = 0, total = 0;
+                try { position = youtubePlayer.getCurrentTime(); total = youtubePlayer.getDuration(); } catch (error) { return; }
+                if (lastVideoPosition !== null) {
+                  const delta = position - lastVideoPosition;
+                  // Só contabiliza avanço plausível; saltos de seek não contam como tempo assistido.
+                  if (delta > 0 && delta <= 2.5) videoSummary.watchedSeconds += delta;
+                }
+                lastVideoPosition = position;
+                videoSummary.maxPosition = Math.max(videoSummary.maxPosition || 0, position);
+                videoSummary.duration = total || videoSummary.duration;
+                data.summary.video = videoSummary;
+                save();
+              }, 1000);
+            } else {
+              lastVideoPosition = null;
+              if (videoTimer) { clearInterval(videoTimer); videoTimer = null; }
+            }
+            if (state === "ended") videoSummary.completed = true;
+            data.summary.video = videoSummary;
+            recordVideo(state, { currentTime, duration });
+            save();
+          }
+        }
+      });
+    };
+    if (videoFrame) {
+      window.onYouTubeIframeAPIReady = createYouTubePlayer;
+      loadYouTubeAPI();
+    }
+
+    // API pública para consultar, exportar ou registrar eventos personalizados.
+    window.PageTracker = {
+      track,
+      getData: () => {
+        updateActivity();
+        return JSON.parse(JSON.stringify(data));
+      },
+      exportJSON: () => {
+        updateActivity();
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "page-tracking-" + new Date().toISOString().slice(0, 10) + ".json";
+        link.click();
+        URL.revokeObjectURL(url);
+      },
+      clear: () => {
+        data.events = [];
+        data.summary = { clicks: 0, maxScroll: 0, activeTimeMs: 0, video: { played: false, completed: false, maxPosition: 0, watchedSeconds: 0, duration: 0 } };
+        maxScroll = 0;
+        activeTimeMs = 0;
+        save();
+      },
+      getVideoPlayer: () => youtubePlayer
+    };
+
+    // Exibe um relatório organizado sempre que o histórico do navegador muda.
+    window.addEventListener("popstate", (event) => {
+      updateActivity();
+      finishSection();
+
+      track("popstate", {
+        url: location.href,
+        state: event.state ?? null
+      });
+
+      data.summary.totalTimeMs = Date.now() - startedAt;
+      data.summary.activeTimeMs = activeTimeMs;
+      save();
+
+      const report = PageTracker.getData();
+      const formatTime = (milliseconds) => {
+        const totalSeconds = Math.floor((milliseconds || 0) / 1000);
+        const minutes = Math.floor(totalSeconds / 60);
+        const seconds = totalSeconds % 60;
+        return `${minutes}m ${String(seconds).padStart(2, "0")}s`;
+      };
+      const video = report.summary.video || {};
+      const recentEvents = report.events.slice(-12).map((item) => ({
+        evento: item.type,
+        detalhe: item.name || item.section || item.percent || item.currentTime || "—",
+        horario: new Date(item.at).toLocaleTimeString("pt-BR")
+      }));
+
+      console.groupCollapsed(
+        "%c PAGE TRACKER %c popstate detectado ",
+        "background:#c9a477;color:#171411;font-weight:bold;padding:4px 8px;border-radius:3px 0 0 3px;",
+        "background:#191817;color:#c9a477;padding:4px 8px;border-radius:0 3px 3px 0;"
+      );
+
+      console.log("%cResumo da sessão", "color:#c9a477;font-weight:bold;font-size:12px;");
+      console.table([{
+        "ID da sessão": report.sessionId,
+        "Tempo na página": formatTime(report.summary.totalTimeMs),
+        "Tempo ativo": formatTime(report.summary.activeTimeMs),
+        "Cliques": report.summary.clicks || 0,
+        "Scroll máximo": `${report.summary.maxScroll || 0}%`,
+        "Total de eventos": report.events.length,
+        "URL atual": report.page
+      }]);
+
+      console.log("%cVídeo", "color:#c9a477;font-weight:bold;font-size:12px;");
+      console.table([{
+        "Iniciado": video.played ? "Sim" : "Não",
+        "Concluído": video.completed ? "Sim" : "Não",
+        "Maior posição": formatTime((video.maxPosition || 0) * 1000),
+        "Tempo assistido": formatTime((video.watchedSeconds || 0) * 1000),
+        "Duração": formatTime((video.duration || 0) * 1000)
+      }]);
+
+      console.log("%cÚltimas interações", "color:#c9a477;font-weight:bold;font-size:12px;");
+      console.table(recentEvents);
+      console.log("%cDados completos", "color:#c9a477;font-weight:bold;font-size:12px;", report);
+      console.groupEnd();
+    });
+
+    // Fecha a medição e persiste os dados ao sair ou recarregar.
+    window.setInterval(() => {
+      updateActivity();
+      data.summary.totalTimeMs = Date.now() - startedAt;
+      data.summary.activeTimeMs = activeTimeMs;
+      save();
+    }, 5000);
+    window.addEventListener("pagehide", () => {
+      updateActivity();
+      finishSection();
+      data.summary.totalTimeMs = Date.now() - startedAt;
+      data.summary.activeTimeMs = activeTimeMs;
+      track("page_exit");
+    });
+
+    track("page_view", { referrer: document.referrer || null, screen: { width: screen.width, height: screen.height }, viewport: { width: innerWidth, height: innerHeight } });
+    measureScroll();
+
+
+
+
+    let __history_initialized = false;
+
+    document.addEventListener("click", () => {
+
+      if (__history_initialized) return;
+
+      __history_initialized = true;
+
+      history.pushState(
+        { pageTracker: true },
+        "",
+        window.location.href
+      );
+
+    }, { once: true });
+
+
+
+      // Revela os elementos suavemente conforme entram na área visível.
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+
+      revealElements.forEach((element) => revealObserver.observe(element));
+    } else {
+      revealElements.forEach((element) => element.classList.add("is-visible"));
+    }
+
+
+
+
+  </script>
+
+</body>
+
+</html>
