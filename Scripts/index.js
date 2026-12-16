@@ -629,6 +629,3 @@ function closeSuccessPopup() {
     __successPopup.classList.remove("active");
 }
 
-window.dataLayer = window.dataLayer || [];
-function gtag() { dataLayer.push(arguments); }
-gtag('js', new Date());
