@@ -629,4 +629,3 @@ function closeSuccessPopup() {
     __successPopup.classList.remove("active");
 }
 
-showSuccessPopup() 
