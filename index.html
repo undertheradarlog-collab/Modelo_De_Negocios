@@ -14,11 +14,11 @@
 <body>
   <div class="site-shell">
     <header class="topbar">
-      <a class="brand" href="#inicio" aria-label="Página inicial">
+      <a class="brand"  aria-label="Página inicial">
         <span class="brand-mark"><span>D</span></span>
         <span>Jornada Digital</span>
       </a>
-      <a class="nav-link" href="#livro">Conheça o livro <span aria-hidden="true">↗</span></a>
+      <a class="nav-link" >Conheça o livro <span aria-hidden="true">↗</span></a>
     </header>
 
     <main>
@@ -28,13 +28,16 @@
           <h1>Desenhando<br>Um Modelo De<br><em>Negócios.</em></h1>
           <p class="hero-description">Transformando ideias em possibilidades.</p>
           <div class="hero-rule"></div>
-          <p class="hero-description">Um convite para pensar a construção de um negócio digital com mais intenção,
-            consistência e identidade.</p>
+          <p class="hero-description">Aprenda a estabelecer uma fonte de renda online de forma comprovada e honesta, sem
+            dar golpe nos outros ou vender a cura para o câncer.</p>
           <div class="hero-actions">
-            <a class="button" href="https://wa.me/5575982055173" target="_blank">Conhecer o livro <span
-                aria-hidden="true">→</span></a>
-            <a href="#video" class="text-link">Assistir apresentação</a>
+            <div id="__lead" class="button" target="_blank">Conhecer o livro <span aria-hidden="true">→</span></div>
+            <!-- <a href="#video" class="text-link">Assistir apresentação</a> -->
 
+          </div>
+
+          <div class="__container_position_text_padding">
+            <p>Acesso Totalmente Gratuito</p>
           </div>
         </div>
 
@@ -55,12 +58,14 @@
           <div class="cover-caption">Uma jornada de ideias</div>
 
 
+
+
         </div>
 
 
       </section>
 
-      <section class="intro">
+      <!-- <section class="intro">
         <div class="section-inner reveal">
           <div class="eyebrow">Mais do que uma ideia</div>
           <h2>Um modelo começa<br>com uma visão.</h2>
@@ -78,11 +83,12 @@
         <div class="video-frame reveal">
 
 
-          <iframe id="page-tracking-video"
+         <iframe id="page-tracking-video"
             src="https://www.youtube.com/embed/56D92dD_fNg?si=lwVn5GlY_eykQIa3?enablejsapi=1&si=RSsi-p0bO4kDZoUS"
             class="__preload_video_container" allow="autoplay; encrypted-media; picture-in-picture"
             allowfullscreen></iframe>
-        </div>
+        </div> 
+        
         <div class="video-note">
           <span>Desenhando Um Modelo De Negócios</span>
           <span>Vídeo de apresentação</span>
@@ -127,12 +133,73 @@
               aria-hidden="true">→</span></a>
         </div>
       </section>
-    </main>
+    </main> -->
 
-    <footer>Jornada Digital · Desenhando Um Modelo De Negócios</footer>
+
+
+
+
+      <div class="lead-overlay" id="_lead_overlay">
+
+        <div class="lead-popup">
+
+          <button class="lead-close" id="_lead_close" aria-label="Fechar">
+            &times;
+          </button>
+
+          <div class="lead-decoration">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <span class="lead-eyebrow">JORNADA DIGITAL</span>
+
+          <h2 class="hero-title">
+            Mapa Completo Para Estabelecer Uma
+            <span>Fonte De Renda Online</span>
+          </h2>
+
+          <p class="lead-description">
+            Estabeleça um modelo de negócios sólido consistênte e previsível, sem enganar os outros.
+          </p>
+
+          <form id="_lead_form" novalidate>
+
+            <div class="lead-field">
+              <input type="text" id="_lead_name" placeholder="Seu nome" autocomplete="name" maxlength="80">
+              <span class="lead-error" id="_lead_name_error"></span>
+            </div>
+
+            <div class="lead-field">
+              <input type="email" id="_lead_email" placeholder="Seu melhor e-mail" autocomplete="email" maxlength="254">
+              <span class="lead-error" id="_lead_email_error"></span>
+            </div>
+
+            <button type="submit" class="lead-submit" id="_lead_submit">
+              <span id="_lead_submit_text">Enviar cadastro</span>
+              <span class="lead-arrow">↗</span>
+            </button>
+
+            <span class="lead-status" id="_lead_status"></span>
+
+          </form>
+
+          <div class="lead-footer">
+            <span>SEUS DADOS ESTÃO SEGUROS</span>
+            <span>SEM SPAM</span>
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <footer>Jornada Digital · Desenhando Um Modelo De Negócios</footer>
   </div>
 
-<script src="Scripts/index.js"> </script>
+  <script src="Scripts/index.js"> </script>
 </body>
 
 </html>

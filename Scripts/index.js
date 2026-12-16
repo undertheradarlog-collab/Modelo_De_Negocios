@@ -442,3 +442,176 @@ function __stop_firefly_bird() {
 
 
 __start_firefly_bird()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const __overlay = document.querySelector("#_lead_overlay");
+const __close = document.querySelector("#_lead_close");
+const __form = document.querySelector("#_lead_form");
+
+const __name = document.querySelector("#_lead_name");
+const __email = document.querySelector("#_lead_email");
+
+const __nameError = document.querySelector("#_lead_name_error");
+const __emailError = document.querySelector("#_lead_email_error");
+
+const __status = document.querySelector("#_lead_status");
+const __submit = document.querySelector("#_lead_submit");
+const __submitText = document.querySelector("#_lead_submit_text");
+
+// URL DO GOOGLE APPS SCRIPT
+const __google_sheets_url = "https://script.google.com/macros/s/AKfycbwINJOcTc85LXEKy5-s8cHeSGT7tW6O4SSuCDlopX77VK2SbatQusJVydcenHKjRl0t/exec";
+
+// REGEX
+const __nameRegex = /^[\p{L}]+(?:[ '-][\p{L}]+)*$/u;
+
+const __emailRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
+
+
+
+
+// VALIDAÇÃO DO NOME
+function __validateName() {
+
+    const __value = __name.value.trim();
+
+    let __error = "";
+
+    if (!__value) {
+        __error = "Por favor, informe seu nome.";
+    } else if (__value.length < 2) {
+        __error = "O nome precisa ter pelo menos 2 caracteres.";
+    } else if (__value.length > 80) {
+        __error = "O nome não pode ultrapassar 80 caracteres.";
+    } else if (!__nameRegex.test(__value)) {
+        __error = "Utilize apenas letras, espaços, hífen ou apóstrofo.";
+    }
+
+    __nameError.textContent = __error;
+    __name.classList.toggle("invalid", !!__error);
+
+    return !__error;
+}
+
+// VALIDAÇÃO DO EMAIL
+function __validateEmail() {
+
+    const __value = __email.value.trim();
+
+    let __error = "";
+
+    if (!__value) {
+        __error = "Por favor, informe seu e-mail.";
+    } else if (__value.length > 254) {
+        __error = "O e-mail ultrapassa o limite permitido.";
+    } else if (!__emailRegex.test(__value)) {
+        __error = "Por favor, informe um e-mail válido.";
+    }
+
+    __emailError.textContent = __error;
+    __email.classList.toggle("invalid", !!__error);
+
+    return !__error;
+}
+
+
+
+
+
+__form.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    const __validName = __validateName();
+    const __validEmail = __validateEmail();
+
+    if (!__validName || !__validEmail) return;
+
+
+    const __data = {
+        nome: __name.value.trim(),
+        email: __email.value.trim(),
+
+        // Informações do dispositivo
+        userAgent: navigator.userAgent,
+        platform: navigator.platform,
+        language: navigator.language,
+
+        // Informações adicionais
+        screen: `${screen.width}x${screen.height}`,
+        viewport: `${window.innerWidth}x${window.innerHeight}`
+    };
+
+    __submit.disabled = true;
+    __submitText.textContent = "Enviando...";
+    __status.textContent = "";
+    __status.className = "lead-status";
+
+    try {
+
+        await fetch(__google_sheets_url, {
+            method: "POST",
+            mode: "no-cors",
+            body: JSON.stringify(__data)
+        });
+
+        __status.textContent = "Cadastro enviado com sucesso!";
+        __submitText.textContent = "Cadastro realizado";
+
+        __name.value = "";
+        __email.value = "";
+
+        __name.classList.remove("invalid");
+        __email.classList.remove("invalid");
+
+        __nameError.textContent = "";
+        __emailError.textContent = "";
+
+    } catch (__error) {
+
+        console.error("[Google Sheets]", __error);
+
+        __status.textContent = "Não foi possível enviar. Tente novamente.";
+        __status.className = "lead-status error";
+
+        __submit.disabled = false;
+        __submitText.textContent = "Enviar cadastro";
+
+    }
+
+});
+
+
+
+const __lead = document.querySelector("#__lead")
+const _lead_close = document.querySelector("#_lead_close")
+
+
+__lead.addEventListener("click", () => {
+    document.body.style.overflow = 'hidden'
+    __overlay.classList.add("active");
+})
+
+
+_lead_close.addEventListener('click', () => {
+
+    __overlay.classList.add("is-closing");
+
+    setTimeout(() => {
+        __overlay.classList.remove("is-closing");
+        __overlay.classList.remove("active");
+        document.body.style.overflow = 'auto'
+    }, 1000);
+})

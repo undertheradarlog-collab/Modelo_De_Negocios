@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta name="description"
+        content="Conheça o livro Não Existe Cura Para o Câncer, uma obra sobre modelos de negócios, estratégia e mercado.">
+
+    <title>Não Existe Cura Para o Câncer | Livro</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+
+
+    <style>
+        :root {
+            --black: #202020;
+            --white: #ffffff;
+            --gray: #777777;
+            --light: #eeeeee;
+            --soft: #f6f6f6;
+
+            --font-title: 'Playfair Display', serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 75px;
+        }
+
+        body {
+            background: var(--white);
+            color: var(--black);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        /* HEADER */
+
+        .header {
+            height: 70px;
+            padding: 0 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--light);
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: var(--gray);
+            font-weight: 400;
+        }
+
+        .menu-toggle {
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--light);
+            background: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 15px;
+            height: 1.5px;
+            background: var(--black);
+            transition: .3s;
+        }
+
+        .menu-toggle.active span:first-child {
+            transform: translateY(3.25px) rotate(45deg);
+        }
+
+        .menu-toggle.active span:last-child {
+            transform: translateY(-3.25px) rotate(-45deg);
+        }
+
+        .navigation {
+            position: absolute;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            padding: 25px 5%;
+            background: white;
+            border-bottom: 1px solid var(--light);
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: .3s;
+        }
+
+        .navigation.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .navigation a {
+            font-size: 15px;
+            color: var(--black);
+        }
+
+        .header-button {
+            display: none;
+        }
+
+        /* HERO */
+
+        .hero {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero-content {
+            padding: 48px 6% 35px;
+            animation: fadeUp .8s ease both;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            color: #777;
+            margin-bottom: 22px;
+        }
+
+        .eyebrow span {
+            width: 23px;
+            height: 1px;
+            background: var(--black);
+        }
+
+        h1 {
+            font-family: var(--font-title);
+            font-size: clamp(43px, 11vw, 62px);
+            font-weight: 600;
+            letter-spacing: -2px;
+            line-height: 1.08;
+            max-width: 600px;
+        }
+
+        h1 em {
+            font-weight: 500;
+        }
+
+        .hero-description {
+            font-size: 15px;
+            color: var(--gray);
+            line-height: 1.85;
+            margin-top: 22px;
+            max-width: 470px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 19px;
+            margin-top: 27px;
+        }
+
+        .primary-button {
+            width: 100%;
+            background: var(--black);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .primary-button:hover {
+            background: #444;
+        }
+
+        .primary-button span {
+            font-size: 19px;
+        }
+
+        .secondary-button {
+            font-size: 14px;
+            font-weight: 600;
+            border-bottom: 1px solid #aaa;
+            padding-bottom: 5px;
+        }
+
+        .hero-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            margin-top: 35px;
+            border-top: 1px solid var(--light);
+            padding-top: 18px;
+            gap: 10px;
+        }
+
+        .hero-details div {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .hero-details strong {
+            font-size: 15px;
+        }
+
+        .hero-details span {
+            color: var(--gray);
+            font-size: 11px;
+        }
+
+        /* BOOK */
+
+        .hero-visual {
+            background: var(--soft);
+            min-height: 350px;
+            height: 390px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .visual-label {
+            position: absolute;
+            top: 20px;
+            right: 18px;
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            color: #999;
+        }
+
+        .book-container {
+            position: relative;
+            z-index: 2;
+            perspective: 1000px;
+        }
+
+        .book {
+            width: 190px;
+            height: 280px;
+            background: var(--black);
+            color: white;
+            padding: 23px 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 15px 18px 35px #00000025;
+            transform: rotate(-3deg);
+            transition: .5s;
+            position: relative;
+        }
+
+        .book:hover {
+            transform: rotate(0deg) translateY(-5px);
+        }
+
+        .book::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 7px;
+            height: 100%;
+            background: #111;
+        }
+
+        .book-top,
+        .book-bottom {
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: #aaa;
+        }
+
+        .book-middle h2 {
+            font-family: var(--font-title);
+            font-size: 27px;
+            line-height: 1.15;
+            font-weight: 600;
+        }
+
+        .book-middle h2 em {
+            color: #aaa;
+            display: block;
+        }
+
+        .book-line {
+            width: 35px;
+            height: 1px;
+            background: #777;
+            margin: 16px 0;
+        }
+
+        .book-middle p {
+            color: #aaa;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .visual-footer {
+            position: absolute;
+            bottom: 18px;
+            left: 18px;
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            color: #999;
+        }
+
+        /* ABOUT */
+
+        .about {
+            padding: 55px 6%;
+            border-bottom: 1px solid var(--light);
+        }
+
+        .section-label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #999;
+            font-weight: 600;
+        }
+
+        .about-content {
+            margin-top: 25px;
+        }
+
+        .about-content h2,
+        .authors-heading h2 {
+            font-family: var(--font-title);
+            font-size: 38px;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        .about-content h2 em,
+        .authors-heading h2 em {
+            display: block;
+            color: #888;
+        }
+
+        .about-content p {
+            font-size: 15px;
+            color: var(--gray);
+            line-height: 1.9;
+            margin-top: 20px;
+            max-width: 550px;
+        }
+
+        /* AUTHORS */
+
+        .authors {
+            padding: 50px 6%;
+        }
+
+        .authors-heading h2 {
+            margin-top: 17px;
+        }
+
+        .authors-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .author-card {
+            min-width: 0;
+        }
+
+        .author-card img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            filter: grayscale(100%);
+            background: var(--soft);
+        }
+
+        .author-info {
+            padding-top: 12px;
+        }
+
+        .author-info h3 {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .author-info p {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        /* PURCHASE */
+
+        .purchase {
+            margin: 0 6% 45px;
+            padding: 28px 23px;
+            background: var(--black);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .purchase span {
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            color: #aaa;
+        }
+
+        .purchase h2 {
+            font-family: var(--font-title);
+            font-size: 32px;
+            font-weight: 500;
+            margin-top: 8px;
+        }
+
+        .purchase>a {
+            background: white;
+            color: var(--black);
+            padding: 17px;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+            transition: .3s;
+        }
+
+        .purchase>a:hover {
+            background: #ddd;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            padding: 25px 6%;
+            border-top: 1px solid var(--light);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .footer p,
+        .footer>span {
+            color: #999;
+            font-size: 11px;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* TABLET */
+
+        @media (min-width: 700px) {
+
+            .header {
+                padding: 0 6%;
+            }
+
+            .menu-toggle {
+                display: none;
+            }
+
+            .navigation {
+                position: static;
+                width: auto;
+                padding: 0;
+                background: transparent;
+                border: none;
+                display: flex;
+                flex-direction: row;
+                gap: 25px;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+            }
+
+            .navigation a {
+                font-size: 13px;
+            }
+
+            .header-button {
+                display: block;
+                background: var(--black);
+                color: white;
+                padding: 14px 20px;
+                font-size: 13px;
+            }
+
+            .hero {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                align-items: stretch;
+            }
+
+            .hero-content {
+                padding: 70px 8%;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+
+            .hero-visual {
+                height: 570px;
+            }
+
+            h1 {
+                font-size: clamp(52px, 6vw, 76px);
+            }
+
+            .hero-description {
+                font-size: 16px;
+            }
+
+            .eyebrow {
+                font-size: 11px;
+            }
+
+            .hero-actions {
+                flex-direction: row;
+                align-items: center;
+            }
+
+            .primary-button {
+                width: auto;
+                gap: 20px;
+                font-size: 13px;
+            }
+
+            .secondary-button {
+                font-size: 13px;
+            }
+
+            .hero-details {
+                margin-top: 45px;
+            }
+
+            .hero-details strong {
+                font-size: 16px;
+            }
+
+            .hero-details span {
+                font-size: 12px;
+            }
+
+            .book {
+                width: 230px;
+                height: 340px;
+            }
+
+            .book-middle h2 {
+                font-size: 32px;
+            }
+
+            .about {
+                padding: 85px 8%;
+            }
+
+            .about-content {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+                align-items: center;
+            }
+
+            .about-content h2,
+            .authors-heading h2 {
+                font-size: 45px;
+            }
+
+            .about-content p {
+                margin-top: 0;
+                font-size: 16px;
+            }
+
+            .authors {
+                padding: 75px 8%;
+            }
+
+            .authors-grid {
+                gap: 30px;
+            }
+
+            .author-info h3 {
+                font-size: 16px;
+            }
+
+            .author-info p {
+                font-size: 13px;
+            }
+
+            .purchase {
+                margin: 0 8% 65px;
+                padding: 40px;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .purchase span {
+                font-size: 11px;
+            }
+
+            .purchase h2 {
+                font-size: 38px;
+            }
+
+            .purchase>a {
+                min-width: 210px;
+                font-size: 13px;
+            }
+
+            .footer {
+                padding: 25px 8%;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        /* DESKTOP */
+
+        @media (min-width: 1100px) {
+
+            .header {
+                padding: 0 max(5%, calc((100% - 1320px) / 2));
+                height: 85px;
+            }
+
+            .logo {
+                font-size: 17px;
+            }
+
+            .hero {
+                padding: 35px max(5%, calc((100% - 1320px) / 2));
+                gap: 50px;
+            }
+
+            .hero-content {
+                padding: 60px 0;
+            }
+
+            .hero-visual {
+                height: 610px;
+            }
+
+            .book {
+                width: 260px;
+                height: 385px;
+                padding: 30px 25px;
+            }
+
+            .book-middle h2 {
+                font-size: 38px;
+            }
+
+            .about,
+            .authors {
+                padding-left: max(5%, calc((100% - 1320px) / 2));
+                padding-right: max(5%, calc((100% - 1320px) / 2));
+            }
+
+            .purchase {
+                margin-left: max(5%, calc((100% - 1320px) / 2));
+                margin-right: max(5%, calc((100% - 1320px) / 2));
+            }
+
+            .footer {
+                padding-left: max(5%, calc((100% - 1320px) / 2));
+                padding-right: max(5%, calc((100% - 1320px) / 2));
+            }
+        }
+
+        /* ACESSIBILIDADE */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <a href="#" class="logo">
+            EDITORA<span>/BUSINESS</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="navigation" id="navigation">
+            <a href="#inicio">Início</a>
+            <a href="#livro">O livro</a>
+            <a href="#autores">Autores</a>
+            <a href="#sobre">Sobre a obra</a>
+        </nav>
+
+        <a href="#comprar" class="header-button">
+            Adquirir livro ↗
+        </a>
+
+    </header>
+
+    <!-- HERO -->
+
+    <main id="inicio">
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span></span>
+                    ESTRATÉGIA · NEGÓCIOS · MERCADO
+                </div>
+
+                <h1>
+                    Não Existe Cura Para o
+                    <em>Câncer.</em>
+                </h1>
+
+                <p class="hero-description">
+                    A internet abriu oportunidades extraordinárias para quem deseja construir um negócio. Mas também
+                    criou um ambiente em que, muitas vezes, vender parece importar mais do que entregar valor.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#comprar" class="primary-button">
+                        Quero conhecer a obra
+                        <span>↗</span>
+                    </a>
+
+                    <a href="#sobre" class="secondary-button">
+                        Descubra o livro
+                    </a>
+
+                </div>
+
+                <div class="hero-details">
+
+                    <div>
+                        <strong>01</strong>
+                        <span>Visão estratégica</span>
+                    </div>
+
+                    <div>
+                        <strong>02</strong>
+                        <span>Modelos de negócios</span>
+                    </div>
+
+                    <div>
+                        <strong>03</strong>
+                        <span>Novas perspectivas</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- CAPA -->
+
+            <div class="hero-visual" id="livro">
+
+                <div class="visual-label">
+                    BUSINESS THINKING / 001
+                </div>
+
+                <div class="book-container">
+
+                    <div class="book">
+
+                        <div class="book-top">
+                            BUSINESS & STRATEGY
+                        </div>
+
+                        <div class="book-middle">
+
+                            <h2>
+                                Não Existe
+                                Cura Para o
+                                <em>Câncer.</em>
+                            </h2>
+
+                            <div class="book-line"></div>
+
+                            <p>
+                                Uma reflexão sobre negócios,
+                                mercado e transformação.
+                            </p>
+
+                        </div>
+
+                        <div class="book-bottom">
+                            UMA OBRA DE CONHECIMENTO
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="visual-footer">
+                    UMA NOVA VISÃO SOBRE O MUNDO DOS NEGÓCIOS
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SOBRE -->
+
+        <section class="about" id="sobre">
+
+            <div class="section-label">
+                01 / SOBRE A OBRA
+            </div>
+
+            <div class="about-content">
+
+                <h2>
+                    Pensar diferente.
+                    <em>Enxergar além.</em>
+                </h2>
+
+                <p>
+                    Este livro não promete uma fórmula mágica para enriquecer. Ele propõe algo mais importante: entender
+                    como o mercado funciona, reconhecer os mecanismos por trás das vendas e construir negócios sem
+                    precisar abrir mão da própria consciência.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- AUTORES -->
+
+        <section class="authors" id="autores">
+
+            <div class="authors-heading">
+
+                <div class="section-label">
+                    02 / QUEM ESCREVEU
+                </div>
+
+                <h2>
+                    Conheça os
+                    <em>autores.</em>
+                </h2>
+
+            </div>
+
+            <div class="authors-grid">
+
+                <article class="author-card">
+
+                    <img src="assets/autor-1.jpg" alt="Foto do primeiro autor">
+
+                    <div class="author-info">
+                        <h3>Nome do Autor</h3>
+                        <p>Coautor da obra</p>
+                    </div>
+
+                </article>
+
+                <article class="author-card">
+
+                    <img src="assets/autor-2.jpg" alt="Foto da segunda autora">
+
+                    <div class="author-info">
+                        <h3>Nome da Autora</h3>
+                        <p>Coautora da obra</p>
+                    </div>
+
+                </article>
+
+                <article class="author-card">
+
+                    <img src="assets/autor-3.jpg" alt="Foto do terceiro autor">
+
+                    <div class="author-info">
+                        <h3>Nome do Autor</h3>
+                        <p>Coautor da obra</p>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- CTA -->
+
+        <section class="purchase" id="comprar">
+
+            <div>
+                <span>UMA NOVA PERSPECTIVA COMEÇA AQUI</span>
+                <h2>Conheça a obra.</h2>
+            </div>
+
+            <a href="https://SEU-LINK-DE-COMPRA.com" target="_blank" rel="noopener noreferrer">
+                Adquirir meu exemplar ↗
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <a href="#" class="logo">
+            EDITORA<span>/BUSINESS</span>
+        </a>
+
+        <p>© 2026. Todos os direitos reservados.</p>
+
+        <span>ESTRATÉGIA · NEGÓCIOS · CONHECIMENTO</span>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
