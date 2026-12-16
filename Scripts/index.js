@@ -579,6 +579,8 @@ __form.addEventListener("submit", async (event) => {
         __nameError.textContent = "";
         __emailError.textContent = "";
 
+        showSuccessPopup()
+
     } catch (__error) {
 
         console.error("[Google Sheets]", __error);
@@ -615,3 +617,16 @@ _lead_close.addEventListener('click', () => {
         document.body.style.overflow = 'auto'
     }, 1000);
 })
+
+
+const __successPopup = document.querySelector("#successPopup");
+
+function showSuccessPopup() {
+    __successPopup.classList.add("active");
+}
+
+function closeSuccessPopup() {
+    __successPopup.classList.remove("active");
+}
+
+showSuccessPopup() 
