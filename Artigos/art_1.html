@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111110">
+
+    <title>Desenhando Um Modelo De Negócios</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            color-scheme: dark;
+
+            --page: #111110;
+            --surface: #191817;
+            --text: #f2eee7;
+            --muted: #a7a098;
+            --gold: #c9a477;
+            --line: rgba(201, 164, 119, .24);
+
+            --serif: "Playfair Display", Georgia, serif;
+            --sans: "DM Sans", Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--page);
+            color: var(--text);
+            font-family: var(--sans);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* HEADER */
+
+        .article-header {
+            width: 100%;
+            height: 68px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+        }
+
+        .header-brand {
+            font-family: var(--serif);
+            font-size: 17px;
+            letter-spacing: -.4px;
+        }
+
+        .header-brand span {
+            color: var(--gold);
+        }
+
+        .header-label {
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* CONTAINER */
+
+        .article-container {
+            width: min(100% - 40px, 760px);
+            margin: 0 auto;
+        }
+
+        /* INTRODUÇÃO */
+
+        .article-intro {
+            padding-top: 76px;
+        }
+
+        .article-category {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            margin-bottom: 23px;
+        }
+
+        .article-category::before {
+            content: "";
+            width: 22px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .article-title {
+            max-width: 690px;
+            font-family: var(--serif);
+            font-size: clamp(38px, 7vw, 65px);
+            font-weight: 400;
+            line-height: 1.12;
+            letter-spacing: -2px;
+        }
+
+        .article-title span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .article-subtitle {
+            max-width: 550px;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.9;
+            margin-top: 22px;
+        }
+
+        /* COVER */
+
+        .article-cover {
+            width: 100%;
+            margin-top: 42px;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            overflow: hidden;
+            background: var(--surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .article-cover img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+        }
+
+        /* AUTHOR */
+
+        .author-card {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            padding: 30px 0;
+            margin-top: 12px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .author-avatar {
+            width: 55px;
+            height: 55px;
+            background-image: url('/Assets/Imagens/perfil.png');
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-size: 150% 150%;
+            flex-shrink: 0;
+            border-radius: 100%;
+            object-fit: cover;
+            border: 1px solid var(--line);
+        }
+
+        .author-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .author-name {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: .3px;
+        }
+
+        .author-description {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        /* ARTICLE BODY */
+
+        .article-body {
+            padding-top: 45px;
+            padding-bottom: 80px;
+        }
+
+        .article-body p {
+            color: #d4cfc7;
+            font-size: 18px;
+            line-height: 2.05;
+            font-weight: 400;
+            margin-bottom: 27px;
+        }
+
+        .article-body strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .article-body em {
+            color: var(--gold);
+        }
+
+        .article-body h2 {
+            font-family: var(--serif);
+            font-size: 29px;
+            font-weight: 400;
+            line-height: 1.35;
+            margin: 54px 0 23px;
+        }
+
+        .article-body h2 span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        /* ARTICLE IMAGES */
+
+        .article-image {
+            pointer-events: none;
+            background-color: #191817;
+            margin: 38px 0 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .article-image img {
+            width: 100%;
+            max-height: 520px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid var(--line);
+        }
+
+        .article-image figcaption {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.7;
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        /* MAEVA IMAGE */
+
+        .maeva-image img {
+            aspect-ratio: 16 / 10;
+            object-position: center;
+        }
+
+        /* CRM */
+
+        .crm-image {
+            background: var(--surface);
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+        }
+
+        .crm-image img {
+            width: 100%;
+            object-fit: contain;
+            border-radius: 2px;
+        }
+
+        /* HIGHLIGHT */
+
+        .article-quote {
+            margin: 43px 0;
+            padding: 27px 28px;
+            background: var(--surface);
+            border-left: 2px solid var(--gold);
+        }
+
+        .article-quote p {
+            font-family: var(--serif);
+            font-size: 21px;
+            line-height: 1.65;
+            color: var(--text);
+            margin: 0;
+        }
+
+        /* FOOTER */
+
+        .article-footer {
+            border-top: 1px solid var(--line);
+            padding: 35px 20px 45px;
+            text-align: center;
+        }
+
+        .footer-brand {
+            font-family: var(--serif);
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .footer-brand span {
+            color: var(--gold);
+        }
+
+        .footer-description {
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: .5px;
+        }
+
+
+        /* RESULTADOS DO CRM */
+
+        .crm-results {
+            margin: 38px 0 42px;
+            padding: 27px 25px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+        }
+
+        .crm-results-heading {
+            font-family: var(--serif);
+            font-size: 21px;
+            font-weight: 400;
+            margin-bottom: 7px;
+        }
+
+        .crm-results-subtitle {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.7;
+            margin-bottom: 27px;
+        }
+
+        .crm-bar-row {
+            display: grid;
+            grid-template-columns: 115px minmax(0, 1fr) 45px;
+            align-items: center;
+            gap: 12px;
+            margin-top: 19px;
+        }
+
+        .crm-bar-label {
+            color: #d4cfc7;
+            font-size: 12px;
+        }
+
+        .crm-bar-track {
+            height: 9px;
+            overflow: hidden;
+            background: #302d29;
+            border-radius: 20px;
+        }
+
+        .crm-bar-fill {
+            height: 100%;
+            border-radius: inherit;
+            background: var(--gold);
+        }
+
+        .crm-bar-fill.organic {
+            background: #8f8170;
+        }
+
+        .crm-bar-value {
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 600;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .crm-results-total {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 27px;
+            padding-top: 18px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .crm-results-total strong {
+            color: var(--gold);
+            font-size: 15px;
+        }
+
+        /* CONTAINER PARA RECEBER A DOCUMENTAÇÃO */
+
+        .lead-container {
+            display: grid;
+            grid-template-columns: 145px minmax(0, 1fr);
+            align-items: center;
+            gap: 28px;
+            margin: 42px 0;
+            padding: 30px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+        }
+
+        .lead-book {
+            width: 125px;
+            aspect-ratio: 3 / 4;
+            position: relative;
+            transform: perspective(700px) rotateY(-12deg);
+            box-shadow: 9px 10px 20px rgba(0, 0, 0, .35);
+        }
+
+        .lead-book::after {
+            content: "";
+            position: absolute;
+            top: 3px;
+            right: -7px;
+            width: 7px;
+            height: calc(100% - 6px);
+            background: #b8a58d;
+            transform: skewY(2deg);
+            border-radius: 0 2px 2px 0;
+        }
+
+
+        .lead-content h3 {
+            font-family: var(--serif);
+            font-size: 24px;
+            font-weight: 400;
+            line-height: 1.3;
+            margin-bottom: 9px;
+        }
+
+        .lead-content h3 span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .lead-content>p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .lead-form {
+
+            height: 250px;
+            display: flex;
+            width: 100%;
+            align-items: center;
+            justify-content: space-evenly;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .lead-form input {
+            width: 100%;
+            min-height: 46px;
+            padding: 0 14px;
+            color: var(--text);
+            background: #111110;
+            border: 1px solid var(--line);
+            border-radius: 3px;
+            outline: none;
+
+        }
+
+        .lead-form input:focus {
+            border-color: var(--gold);
+        }
+
+        .lead-form input::placeholder {
+            color: #827b72;
+        }
+
+        .lead-error {
+            color: red;
+            font-size: 14px;
+            font-family: 'Times New Roman', Times, serif;
+            display: none;
+        }
+
+        .lead-error.active {
+            display: flex;
+        }
+
+        .lead-form div {
+            min-height: 46px;
+            padding: 0 18px;
+            color: #17130f;
+            width: 100%;
+            border: 0;
+            border-radius: 3px;
+            font: 600 11px var(--sans);
+            letter-spacing: .7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: opacity .2s ease;
+        }
+
+
+        #leadSubmit {
+            min-height: 46px;
+            padding: 0 18px;
+            color: #17130f;
+            background-color: rgb(196, 176, 61);
+            border: 0;
+            border-radius: 3px;
+            font: 600 11px var(--sans);
+            letter-spacing: .7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: opacity .2s ease;
+        }
+
+        .lead-form div:hover {
+            opacity: .86;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 600px) {
+            .article-header {
+                height: 58px;
+                padding: 0 20px;
+            }
+
+            .header-brand {
+                font-size: 15px;
+            }
+
+            .header-label {
+                font-size: 9px;
+                letter-spacing: 1px;
+            }
+
+            .article-container {
+                width: calc(100% - 38px);
+            }
+
+            .article-intro {
+                padding-top: 53px;
+            }
+
+            .article-title {
+                font-size: 43px;
+                letter-spacing: -1.6px;
+            }
+
+            .article-subtitle {
+                font-size: 13px;
+            }
+
+            .article-cover {
+                margin-top: 30px;
+            }
+
+            .author-card {
+                padding: 23px 0;
+            }
+
+            .author-avatar {
+                width: 49px;
+                height: 49px;
+            }
+
+            .article-body {
+                padding-top: 34px;
+            }
+
+
+            .article-body h2 {
+                font-size: 26px;
+                margin-top: 43px;
+            }
+
+            .article-quote {
+                padding: 22px;
+            }
+
+            .article-quote p {
+                font-size: 19px;
+            }
+        }
+
+
+        @media (max-width: 600px) {
+            .crm-results {
+                padding: 23px 17px;
+            }
+
+            .crm-bar-row {
+                grid-template-columns: 95px minmax(0, 1fr) 38px;
+                gap: 8px;
+            }
+
+            .crm-bar-label {
+                font-size: 10px;
+            }
+
+            .crm-bar-value {
+                font-size: 12px;
+            }
+
+            .lead-container {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                gap: 24px;
+                padding: 25px 20px;
+            }
+
+            .lead-book {
+                width: 112px;
+            }
+
+            .lead-content {
+                width: 100%;
+                text-align: center;
+            }
+
+            .lead-content h3 {
+                font-size: 22px;
+            }
+
+            .lead-content>p {
+                font-size: 11px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+
+
+        .imagem_cover {
+            width: 300px;
+            pointer-events: none;
+            height: 300px;
+
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .cover {
+            background-image: url('/Assets/Imagens/cover.png');
+        }
+
+        .maeve {
+            opacity: 0.76;
+            border-radius: 5px;
+            background-image: url('/Assets/Imagens/maeve.jpg');
+        }
+
+        .maeve_2 {
+            opacity: 0.76;
+            border-radius: 5px;
+            background-image: url('/Assets/Imagens/kekeu.png');
+        }
+
+
+
+
+
+
+        .lead-status {
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .lead-status.success {
+            color: #2e9d61;
+        }
+
+        .lead-status.error {
+            color: #e53935;
+        }
+
+
+
+
+        ._class_book {
+
+
+            border: 1px solid rgba(201, 164, 119, .4);
+            border-radius: 2px 0 0 2px;
+            width: 100%;
+            height: 100%;
+            background-image: url('/Assets/Imagens/cover.png');
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-size: cover;
+
+        }
+
+
+        .maeve_3 {
+            opacity: 0.76;
+            border-radius: 5px;
+            background-image: url('/Assets/Imagens/self.png');
+        }
+
+        /* PROGRESS BAR SUPERIOR */
+
+        .progress-bar-top {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 9999;
+            width: 100%;
+            height: 3px;
+            background: rgba(201, 164, 119, .12);
+            pointer-events: none;
+        }
+
+        .progress-bar-top__fill {
+            width: 0;
+            height: 100%;
+            background: var(--gold);
+            box-shadow: 0 0 9px rgba(201, 164, 119, .45);
+            transform-origin: left center;
+            will-change: width;
+        }
+
+        /* ANIMAÇÕES DE ENTRADA AO ROLAR A PÁGINA */
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition:
+                opacity .75s ease,
+                transform .75s cubic-bezier(.2, .65, .3, 1);
+        }
+
+        .scroll-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* As barras começam vazias e crescem quando o gráfico aparece. */
+
+        .crm-bar-fill {
+            width: 0 !important;
+            transition: width 1.35s cubic-bezier(.2, .75, .25, 1);
+        }
+
+        .crm-results.is-visible .crm-bar-fill {
+            width: var(--bar-width) !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="progress-bar-top" aria-hidden="true">
+        <div class="progress-bar-top__fill" id="progressBarTop"></div>
+    </div>
+
+    <header class="article-header">
+        <a href="#" class="header-brand">
+            Jornada<span>Digital.</span>
+        </a>
+
+        <span class="header-label">Ensaio pessoal · 001</span>
+    </header>
+
+    <main class="article-container">
+
+        <!-- INTRODUÇÃO -->
+
+        <section class="article-intro scroll-reveal">
+
+            <div class="article-category">
+                Marketing Digital
+            </div>
+
+            <h1 class="article-title">
+                Desenhando Um <span>Modelo De Negócios.</span>
+            </h1>
+
+            <p class="article-subtitle">
+                Uma reflexão sobre audiência, relacionamento, autoridade
+                e a construção de um negócio sólido na internet.
+            </p>
+
+        </section>
+
+        <!-- CAPA -->
+
+        <figure class="article-cover scroll-reveal">
+            <div class="imagem_cover cover"></div>
+        </figure>
+
+        <!-- AUTOR -->
+
+        <section class="author-card scroll-reveal">
+
+
+            <div class="author-avatar"></div>
+
+            <div class="author-info">
+                <span class="author-name">Lorenzo Matteo</span>
+
+                <span class="author-description">
+                    Mais de R$ 7 milhões faturados com marketing entre 2022 e 2026.
+                </span>
+            </div>
+
+        </section>
+
+        <!-- ARTIGO -->
+
+        <article class="article-body">
+
+            <p>
+                Resolvi escrever esse ensaio depois que minha namorada,
+                <strong>MAEVA GRACE 🇮🇪</strong>, me falou que queria trabalhar.
+                E eu, particularmente, não queria que ela trabalhasse.
+                Muito pelo contrário, queria que ela estivesse sempre disponível
+                para mim. Tenho dinheiro suficiente para proporcionar a ela
+                uma vida ultra confortável, mas sei também que existe uma
+                necessidade intrínseca do ser humano de se sentir útil.
+                Mesmo você tendo todo o dinheiro do mundo, precisa ter um
+                propósito claro, um motivo para viver.
+            </p>
+
+            <!-- FOTOGRAFIA DA MAEVA -->
+
+            <figure class="article-image scroll-reveal">
+                <div class="imagem_cover maeve"> </div>
+            </figure>
+
+            <p>
+                Foi aí que veio a motivação para escrever esse ensaio.
+                Resolvi ensinar a ela como criar um modelo de negócios
+                na internet que seja previsível, sólido e consistente.
+            </p>
+
+            <p>
+                Antes de morar na França, eu morava em Ushuaia, na Argentina.
+                Morava perto de uma comunidade de brasileiros que adoram o frio,
+                só que, desde criança, meu sonho era morar na Europa,
+                especificamente em Paris. Porém, eu sabia que o custo de vida
+                em uma cidade como Paris era brutal.
+            </p>
+
+            <p>
+                Se algum dia eu quisesse morar na Europa, precisaria encontrar
+                uma forma de ganhar dinheiro em escala, sem a necessidade de
+                vender minha força de trabalho e ficar refém das horas que
+                tenho durante o dia.
+            </p>
+
+            <p>
+                E a única ferramenta que te proporciona ganhar dinheiro
+                dessa forma é a internet. Foi aí que mergulhei de cabeça
+                e comecei a estudar marketing digital de uma forma séria,
+                vestir a camisa e entender que aquilo não era apenas uma
+                maneira de ganhar dinheiro, mas uma habilidade que poderia
+                mudar completamente a minha vida.
+            </p>
+
+            <h2>
+                Primeiro, <span>vista a camisa.</span>
+            </h2>
+
+            <p>
+                Tudo que eu disser daqui para frente, siga como um dogma.
+                De verdade, como uma ordem de um general que não pode ser
+                questionada, ok?
+            </p>
+
+            <p>
+                Primeiro, vista a camisa: marketing digital não é para ser
+                levado na brincadeira. Muito pelo contrário, para ganhar
+                dinheiro você precisa gerar valor e causar um impacto positivo
+                na vida das pessoas. Você precisa entender o <em>big picture</em>,
+                os fundamentos que sustentam o alicerce de um modelo de negócios.
+                E esse tipo de conhecimento não está em vídeos do YouTube,
+                está em livros, palestras, ensaios e artigos. Então estude, não tenha preguiça de ler.
+                Quanto mais munição você tiver na sua bagagem, maior vai ser
+                sua capacidade de enxergar oportunidades, tomar decisões
+                e construir algo que realmente tenha valor.
+            </p>
+
+            <h2>
+                O combustível de qualquer <span>negócio online.</span>
+            </h2>
+
+            <p>
+                Segundo, estude modelos de negócios! foi assim que eu descobri
+                que todos os modelos de negócios online, todos sem exceção,
+                têm seu alicerce construído sobre um único fundamento,
+                que é <strong>audiência</strong>. Audiência é para um modelo
+                de negócios online o que seu sangue é para seu corpo:
+                o combustível vital que mantém tudo de pé.
+                Inclusive, existe uma analogia que sintetiza bem essa ideia,
+                que diz basicamente o seguinte: o petróleo da internet é a
+                atenção das pessoas. E essa premissa é verdadeira.
+                Na internet, sem audiência, você não consegue fazer
+                absolutamente nada.
+            </p>
+
+            <blockquote class="article-quote scroll-reveal">
+                <p>
+                    O petróleo da internet é a atenção das pessoas.
+                </p>
+            </blockquote>
+
+            <p>
+                Então, o primeiro passo para estabelecer um modelo de negócios
+                online é construir audiência. Não importa como, pode ser via
+                tráfego orgânico ou tráfego pago. O importante é que você
+                construa audiência.
+            </p>
+
+            <p>
+                Foi a primeira coisa que eu pedi para ela fazer, em um mês
+                ela conseguiu uma audiência de 2.973 pessoas com tráfego pago
+                e 1.288 com tráfego orgânico, esse foi seu CRM com
+                27 dias de trabalho.
+            </p>
+
+            <!-- IMAGEM DO CRM -->
+
+            <figure class="crm-results scroll-reveal" aria-label="Gráfico de audiência conquistada em 27 dias">
+                <h3 class="crm-results-heading">Os Resultados Dela</h3>
+                <p class="crm-results-subtitle">Conseguiu Alcançar 4.261 pesosas 27 dias de trabalho.</p>
+
+                <div class="crm-bar-row">
+                    <span class="crm-bar-label">Tráfego pago</span>
+                    <div class="crm-bar-track">
+                        <div class="crm-bar-fill" style="--bar-width: 100%;"></div>
+                    </div>
+                    <span class="crm-bar-value">2.973</span>
+                </div>
+
+                <div class="crm-bar-row">
+                    <span class="crm-bar-label">Tráfego orgânico</span>
+                    <div class="crm-bar-track">
+                        <div class="crm-bar-fill organic" style="--bar-width: 38.7%;"></div>
+                    </div>
+                    <span class="crm-bar-value">1.288</span>
+                </div>
+
+                <div class="crm-results-total">
+                    <span>Total de pessoas na audiência</span>
+                    <strong>4.261</strong>
+                </div>
+            </figure>
+
+
+            <figure class="article-image">
+                <div class="imagem_cover maeve_2"> </div>
+            </figure>
+
+
+            <h2>
+                Cultivar um relacionamento com seu <span>público.</span>
+            </h2>
+
+            <p>
+                Depois, você precisa nutrir e cultivar um relacionamento
+                mais próximo com seu público. Existem vários métodos que
+                você pode adotar para cultivar e nutrir esse relacionamento,
+                mas a forma mais eficiente de fazer isso é produzindo conteúdo
+                que realmente gere valor para a vida das pessoas.
+            </p>
+
+            <p>
+                Existe um livro chamado <em>Get Together - Bailey Richardson</em>,
+                relativamente curto, de aproximadamente 150 páginas,
+                que aborda única e exclusivamente esse assunto:
+                como você pode cultivar e nutrir um relacionamento mais
+                próximo com seu público. Recomendo muito a leitura.
+            </p>
+
+            <h2>
+                E depois, <span>monetizar.</span>
+            </h2>
+
+            <p>
+                Depois que você tem um público que te vê como uma figura de autoridade e confia em você, pode utilizar
+                isso como um ativo e começar a implementar métodos de monetização. Existem diversos métodos, tanto
+                ativos quanto passivos, que você pode incorporar ao seu modelo de negócios.
+            </p>
+
+            <p>
+                Os métodos de monetização passivos são aqueles em que você não precisa agir diretamente para conseguir
+                rentabilizar sua base de usuários.
+            </p>
+
+            <p>
+                Já os métodos de monetização ativos são justamente o contrário: você precisa entrar em contato
+                diretamente com sua audiência para vender um produto, oferecer um serviço etc.
+            </p>
+
+            <p>
+                Existem diversos métodos de monetização, e abordar todos em um único artigo seria muito extenso, pois há
+                vários detalhes que precisam ser levados em consideração.
+            </p>
+
+
+            <p>
+                Por isso, eu decidi criar uma série construindo um modelo de negócios do zero, em que eu ensino e ela
+                implementa. A partir daí, vamos documentando todo o processo, desde a construção da audiência até a
+                monetização.
+
+                Caso queira receber essa série pelo WhatsApp, basta se cadastrar.
+            </p>
+
+            <p>
+                O desafio é fazer tudo do zero: escolher um nicho, construir uma audiência, cultivar e nutrir um
+                relacionamento mais próximo com nosso público e implementar métodos de monetização.
+            </p>
+
+            <p>
+                Vamos tentar fazer R$ 10 mil em dois meses, começando do absoluto nada até chegar aos R$ 10 mil. Você
+                pode utilizar nossas dicas como base para construir seu próprio modelo de negócios. Também estaremos
+                disponíveis caso queira tirar dúvidas.
+            </p>
+
+            <figure class="article-image">
+                <div class="imagem_cover maeve_3"> </div>
+            </figure>
+
+            <section class="lead-container scroll-reveal" aria-label="Receber documentação sobre modelos de negócios">
+                <div class="lead-book">
+                    <div class="_class_book"></div>
+                </div>
+
+                <div class="lead-content">
+                    <h3>Receba todos os episódios da série <span>em primeira mão.</span></h3>
+                    <p>É 100% gratuito, 1 episódio por dia!</p>
+
+
+                    <form class="lead-form" id="leadForm" novalidate>
+
+                        <div class="lead-field">
+                            <input type="text" name="nome" id="leadNome" placeholder="Seu nome completo"
+                                aria-label="Seu nome" autocomplete="name" required>
+
+                        </div>
+
+                        <span class="lead-error" id="erroNome"></span>
+
+                        <div class="lead-field">
+                            <input type="tel" name="whatsapp" id="leadWhatsapp" placeholder="Seu WhatsApp"
+                                aria-label="Seu WhatsApp" autocomplete="tel" inputmode="tel" required>
+
+                        </div>
+
+                        <span class="lead-error" id="erroWhatsapp"></span>
+
+                        <button type="button" id="leadSubmit">
+                            RECEBER A SÉRIE COMPLETA
+                        </button>
+
+                        <span class="lead-status" id="leadStatus"></span>
+
+                    </form>
+
+                </div>
+            </section>
+
+            <p>
+                Mas, enfim, estude, tá? Não tenha preguiça de estudar.
+            </p>
+
+            <p>
+                É o seu esforço que vai posicionar você em um lugar
+                completamente diferente da maioria das pessoas.
+                Não espere resultados imediatos, não tenha pressa e,
+                principalmente, não desista na primeira dificuldade.
+                Construir alguma coisa sólida leva tempo, mas o conhecimento
+                que você acumula durante o processo ninguém pode tirar de você.
+            </p>
+
+        </article>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="article-footer scroll-reveal">
+
+        <div class="footer-brand">
+            Jornada<span>Digital.</span>
+        </div>
+
+        <p class="footer-description">
+            Conhecimento, construção e liberdade.
+        </p>
+
+    </footer>
+
+
+
+    <script>
+
+
+        // PROGRESSO DE LEITURA NO TOPO
+
+        const __pageProgressBar = document.querySelector("#progressBarTop");
+
+        function __updatePageProgress() {
+            const __scrollableHeight =
+                document.documentElement.scrollHeight - window.innerHeight;
+
+            const __progress = __scrollableHeight > 0
+                ? (window.scrollY / __scrollableHeight) * 100
+                : 0;
+
+            __pageProgressBar.style.width = `${Math.min(100, Math.max(0, __progress))}%`;
+        }
+
+        window.addEventListener("scroll", __updatePageProgress, { passive: true });
+        window.addEventListener("resize", __updatePageProgress);
+        __updatePageProgress();
+
+
+        // ELEMENTOS QUE SURGEM CONFORME O USUÁRIO ROLA A PÁGINA
+
+        // Aplica a animação aos elementos individuais do artigo.
+        // Não animamos o article inteiro, pois ele é muito alto e pode
+        // nunca atingir o threshold de interseção.
+
+        document.querySelectorAll(
+            ".article-body > p, .article-body > h2, .article-body > figure, " +
+            ".article-body > blockquote, .article-body > section"
+        ).forEach((__element) => {
+            __element.classList.add("scroll-reveal");
+        });
+
+        const __scrollRevealElements = document.querySelectorAll(".scroll-reveal");
+
+        if ("IntersectionObserver" in window) {
+            const __scrollRevealObserver = new IntersectionObserver(
+                (__entries, __observer) => {
+                    __entries.forEach((__entry) => {
+                        if (!__entry.isIntersecting) return;
+
+                        __entry.target.classList.add("is-visible");
+                        __observer.unobserve(__entry.target);
+                    });
+                },
+                {
+                    threshold: 0.01,
+                    rootMargin: "0px 0px -35px 0px"
+                }
+            );
+
+            __scrollRevealElements.forEach((__element) => {
+                __scrollRevealObserver.observe(__element);
+            });
+        } else {
+            __scrollRevealElements.forEach((__element) => {
+                __element.classList.add("is-visible");
+            });
+        }
+
+
+        // ANIMAÇÃO DO GRÁFICO DE AUDIÊNCIA
+
+        // O gráfico recebe .is-visible pelo observer acima. As barras então
+        // crescem até os valores definidos em --bar-width.
+
+        const leadForm = document.querySelector("#leadForm");
+
+        const leadNome = document.querySelector("#leadNome");
+        const leadWhatsapp = document.querySelector("#leadWhatsapp");
+        const leadSubmit = document.querySelector("#leadSubmit");
+
+        const erroNome = document.querySelector("#erroNome");
+        const erroWhatsapp = document.querySelector("#erroWhatsapp");
+        const leadStatus = document.querySelector("#leadStatus");
+
+        // REGEX
+        const regexNome = /^[\p{L}]+(?:[ '\u2019-][\p{L}]+)*$/u;
+
+        // Remove espaços, símbolos e caracteres desnecessários
+        function normalizarTelefone(valor) {
+            return valor.replace(/\D/g, "");
+        }
+
+        // Validação do nome
+
+
+        function validarNome(nome) {
+
+            nome = nome.trim().replace(/\s+/g, " ");
+
+            document.querySelectorAll('.lead-error')[0].classList.add('active');
+
+            if (!nome) {
+                return "Digite seu nome.";
+            }
+
+            const regexNome = /^[\p{L}]+(?:[ '\u2019-][\p{L}]+)*$/u;
+
+            if (!regexNome.test(nome)) {
+                return "Digite um nome válido.";
+            }
+
+            const partes = nome.split(" ");
+
+            if (partes.some(parte => parte.length < 2)) {
+                return "Confira o nome informado.";
+            }
+
+            // Evita nomes formados por uma única letra repetida
+            if (partes.some(parte => /^(.)\1+$/i.test(parte))) {
+                return "Digite seu nome verdadeiro.";
+            }
+
+            return "";
+        }
+
+
+
+        function validarWhatsapp(valor) {
+
+            let numero = valor.replace(/\D/g, "");
+
+            document.querySelectorAll('.lead-error')[1].classList.add('active')
+
+            if (!numero) {
+                return "Digite seu WhatsApp.";
+            }
+
+            if (numero.startsWith("55") &&
+                (numero.length === 12 || numero.length === 13)) {
+                numero = numero.slice(2);
+            }
+
+            const regexWhatsapp = /^[1-9]{2}9\d{8}$/;
+
+            if (!regexWhatsapp.test(numero)) {
+                return "Digite um WhatsApp válido com DDD.";
+            }
+
+            return "";
+
+        }
+
+        // Exibe mensagens de erro
+        function mostrarErro(input, span, mensagem) {
+
+            span.textContent = mensagem;
+
+            span.classList.toggle("active", Boolean(mensagem));
+
+            input.classList.toggle("input-error", Boolean(mensagem));
+
+        }
+
+        // Validação completa
+        function validarFormulario() {
+
+            const nome = validarNome(leadNome.value);
+            const whatsapp = validarWhatsapp(leadWhatsapp.value);
+
+            mostrarErro(leadNome, erroNome, nome);
+            mostrarErro(leadWhatsapp, erroWhatsapp, whatsapp);
+
+            return !nome && !whatsapp;
+        }
+
+
+        document.querySelector("#leadSubmit").addEventListener("click", async () => {
+
+
+            leadStatus.textContent = "";
+            leadStatus.className = "lead-status";
+
+            if (!validarFormulario()) {
+                return;
+            }
+
+            leadSubmit.disabled = true;
+            leadSubmit.textContent = "ENVIANDO...";
+
+            // Normaliza os dados
+            let telefone = normalizarTelefone(leadWhatsapp.value);
+
+            if (telefone.startsWith("55") &&
+                (telefone.length === 12 || telefone.length === 13)) {
+                telefone = telefone.slice(2);
+            }
+
+
+            const dados = new URLSearchParams();
+
+            dados.append("nome", leadNome.value.trim().replace(/\s+/g, " "));
+            dados.append("whatsapp", telefone);
+
+            // Detecta o dispositivo
+            dados.append("dispositivo", detectDevice());
+
+
+
+            try {
+
+                await fetch("https://script.google.com/macros/s/AKfycby0MsvK5VBLboLkQlKFiS-kcmrsRSTUukV8oO2HPKylDQD5aE0l7KK31k0jDotTaBH3/exec", {
+                    method: "POST",
+                    mode: "no-cors",
+                    body: dados
+                });
+
+                leadStatus.textContent = "Solicitação encaminhada com sucesso!";
+                leadStatus.classList.add("success");
+
+                leadForm.reset();
+
+                mostrarErro(leadNome, erroNome, "");
+                mostrarErro(leadWhatsapp, erroWhatsapp, "");
+
+            } catch (error) {
+
+                leadStatus.textContent = "Não foi possível enviar. Tente novamente.";
+                leadStatus.classList.add("error");
+
+            } finally {
+
+                leadSubmit.disabled = false;
+                leadSubmit.textContent = "QUERO RECEBER A DOCUMENTAÇÃO";
+
+            }
+
+        })
+
+
+
+
+
+
+
+
+
+        function detectDevice() {
+
+            const ua = navigator.userAgent || "";
+
+            if (/Android/i.test(ua)) {
+                return "Android";
+            }
+
+            if (/iPhone/i.test(ua)) {
+                return "iPhone";
+            }
+
+            if (/iPad/i.test(ua)) {
+                return "iPad";
+            }
+
+            if (/Windows/i.test(ua)) {
+                return "Windows";
+            }
+
+            if (/Macintosh|Mac OS X/i.test(ua)) {
+                return "Mac";
+            }
+
+            if (/Linux/i.test(ua)) {
+                return "Linux";
+            }
+
+            return "Outro dispositivo";
+
+        }
+
+        document.querySelectorAll('input').forEach((element, index) => {
+            element.addEventListener('click', () => {
+                document.querySelectorAll('.lead-error').forEach(el => {
+                    el.classList.remove('acive')
+                })
+            })
+        })
+
+
+    </script>
+</body>
+
+</html>

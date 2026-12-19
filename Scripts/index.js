@@ -602,8 +602,7 @@ const _lead_close = document.querySelector("#_lead_close")
 
 
 __lead.addEventListener("click", () => {
-    document.body.style.overflow = 'hidden'
-    __overlay.classList.add("active");
+    window.location.href = '/Artigos/art_1.html'
 })
 
 
@@ -629,3 +628,17 @@ function closeSuccessPopup() {
     __successPopup.classList.remove("active");
 }
 
+
+document.addEventListener("DOMContentLoaded", async () => {
+
+    try {
+
+        await fetch("/dom-loaded", {
+            method: "POST"
+        });
+
+    } catch (error) {
+        console.error("Erro ao registrar acesso:", error);
+    }
+
+});
